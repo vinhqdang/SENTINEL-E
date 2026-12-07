@@ -1,0 +1,149 @@
+\begin{thebibliography}{10}
+
+\bibitem{radford2021clip}
+A.~Radford, J.W. Kim, C.~Hallacy, A.~Ramesh, G.~Goh, S.~Agarwal, G.~Sastry,
+  A.~Askell, P.~Mishkin, J.~Clark, G.~Krueger, and I.~Sutskever, ``Learning
+  transferable visual models from natural language supervision,'' Proc. 38th
+  International Conference on Machine Learning (ICML), PMLR, vol.139,
+  pp.8748--8763, 2021.
+
+\bibitem{zhai2023siglip}
+X.~Zhai, B.~Mustafa, A.~Kolesnikov, and L.~Beyer, ``Sigmoid loss for language
+  image pre-training,'' Proc. IEEE/CVF International Conference on Computer
+  Vision (ICCV), 2023.
+
+\bibitem{greco2026benchmarking}
+A.~Greco, A.V. Ricciardi, C.~Sansone, and B.~Vento, ``Benchmarking illegal
+  waste dumping detection: A public video dataset and a reference baseline,''
+  Image and Vision Computing, vol.174, p.106125, 2026.
+
+\bibitem{bouwmans2026iwdd}
+T.~Bouwmans, A.~Greco, S.~Pi{\'e}rard, A.V. Ricciardi, C.~Sansone,
+  M.~Van~Droogenbroeck, and B.~Vento, ``Illegal waste dumping detection,''
+  Proc. IEEE/CVF Winter Conference on Applications of Computer Vision Workshops
+  (WACVW), pp.539--548, 2026.
+
+\bibitem{dabholkar2017smart}
+A.~Dabholkar, H.~Jeon, S.~Ravi, B.~Muthiyan, S.~Srinivasan, and J.~Gao, ``Smart
+  illegal dumping detection,'' Proc. IEEE International Conference on Big Data
+  Computing Service and Applications (BigDataService), 2017.
+
+\bibitem{yun2019garbage}
+K.~Yun, Y.~Kwon, S.~Oh, J.~Moon, and J.~Park, ``Vision-based garbage dumping
+  action detection for real-world surveillance platform,'' ETRI Journal,
+  vol.41, no.4, pp.494--505, 2019.
+
+\bibitem{kim2022aidm}
+Y.~Kim and J.~Cho, ``{AIDM-Strat}: Augmented illegal dumping monitoring
+  strategy through deep neural network-based spatial separation attention of
+  garbage,'' Sensors, vol.22, no.22, 2022.
+
+\bibitem{yu2024consecutive}
+D.~Yu, J.~Yoon, and Y.~Lee, ``Detection and register of illegal garbage dumping
+  action using the consecutive processing and embedded-{NAS},'' Proc. IEEE
+  International Conference on Advanced Video and Signal Based Surveillance
+  (AVSS), pp.1--8, 2024.
+
+\bibitem{scarrica2026garberus}
+V.~Scarrica, A.P. Placitelli, and A.~Staiano, ``{GARBERUS}: Three-headed video
+  classifier to guard against illegal waste dumps,'' Proc. IEEE/CVF Winter
+  Conference on Applications of Computer Vision Workshops (WACVW), 2026.
+
+\bibitem{kim2026kfold}
+S.~Kim, D.~Ryu, D.~Hwang, S.~Byeon, M.~Lee, and W.~Kim, ``K-fold ensemble of
+  hiera and {VideoMAE} for illegal waste dumping detection,'' Proc. IEEE/CVF
+  Winter Conference on Applications of Computer Vision Workshops (WACVW), 2026.
+
+\bibitem{almorsy2026x3d}
+S.~Almorsy and M.~Torki, ``{X3D}-based illegal waste dumping detection with
+  temporal localization,'' Proc. IEEE/CVF Winter Conference on Applications of
+  Computer Vision Workshops (WACVW), pp.603--612, 2026.
+
+\bibitem{bhat2026onset}
+M.~Bhat and D.T. Lin, ``Boundary-sensitive start-time estimation with
+  onset-centric temporal detection for illegal waste dumping in surveillance
+  video,'' Proc. IEEE/CVF Winter Conference on Applications of Computer Vision
+  Workshops (WACVW), pp.637--644, 2026.
+
+\bibitem{kairanbay2026vlm}
+M.~Kairanbay, ``Vision-language temporal analysis for illegal waste dumping
+  detection in surveillance videos,'' Proc. IEEE/CVF Winter Conference on
+  Applications of Computer Vision Workshops (WACVW), pp.559--567, 2026.
+
+\bibitem{zbuce2026hybrid}
+A.D. Zbuce, L.~Laza, A.~Ticarat, E.~Moisi, and D.~Popescu, ``Hybrid
+  temporal-spatial novelty detection for illegal waste dumping in surveillance
+  video,'' Proc. IEEE/CVF Winter Conference on Applications of Computer Vision
+  Workshops (WACVW), 2026.
+
+\bibitem{delussu2026lightweight}
+R.~Delussu and L.~Putzu, ``A lightweight temporal detection framework for
+  illegal waste dumping in real surveillance footage,'' Proc. IEEE/CVF Winter
+  Conference on Applications of Computer Vision Workshops (WACVW), 2026.
+
+\bibitem{wu2024vadclip}
+P.~Wu, X.~Zhou, G.~Pang, L.~Zhou, Q.~Yan, P.~Wang, and Y.~Zhang, ``{VadCLIP}:
+  Adapting vision-language models for weakly supervised video anomaly
+  detection,'' Proc. AAAI Conference on Artificial Intelligence, 2024.
+
+\bibitem{zanella2023anomalyclip}
+L.~Zanella, B.~Liberatori, W.~Menapace, F.~Poiesi, Y.~Wang, and E.~Ricci,
+  ``Delving into {CLIP} latent space for video anomaly recognition,'' arXiv
+  preprint arXiv:2310.02835, 2023.
+
+\bibitem{zanella2024lavad}
+L.~Zanella, W.~Menapace, M.~Mancini, Y.~Wang, and E.~Ricci, ``Harnessing large
+  language models for training-free video anomaly detection,'' Proc. IEEE/CVF
+  Conference on Computer Vision and Pattern Recognition (CVPR), 2024.
+
+\bibitem{zhang2024holmes}
+H.~Zhang, X.~Xu, X.~Wang, J.~Zuo, C.~Han, X.~Huang, C.~Gao, Y.~Wang, and
+  N.~Sang, ``{Holmes-VAD}: Towards unbiased and explainable video anomaly
+  detection via multi-modal {LLM},'' arXiv preprint arXiv:2406.12235, 2024.
+
+\bibitem{zhang2022tipadapter}
+R.~Zhang, W.~Zhang, R.~Fang, P.~Gao, K.~Li, J.~Dai, Y.~Qiao, and H.~Li,
+  ``Tip-adapter: Training-free adaption of {CLIP} for few-shot
+  classification,'' Proc. European Conference on Computer Vision (ECCV), 2022.
+
+\bibitem{silvarodriguez2024clap}
+J.~Silva-Rodr{\'\i}guez, S.~Hajimiri, I.~Ben~Ayed, and J.~Dolz, ``A closer look
+  at the few-shot adaptation of large vision-language models,'' Proc. IEEE/CVF
+  Conference on Computer Vision and Pattern Recognition (CVPR),
+  pp.23681--23690, 2024.
+
+\bibitem{huang2024lppp}
+Y.~Huang, F.~Shakeri, J.~Dolz, M.~Boudiaf, H.~Bahig, and I.~Ben~Ayed, ``{LP++}:
+  A surprisingly strong linear probe for few-shot {CLIP},'' Proc. IEEE/CVF
+  Conference on Computer Vision and Pattern Recognition (CVPR), 2024.
+
+\bibitem{wortsman2022wiseft}
+M.~Wortsman, G.~Ilharco, J.W. Kim, M.~Li, S.~Kornblith, R.~Roelofs,
+  R.~Gontijo~Lopes, H.~Hajishirzi, A.~Farhadi, H.~Namkoong, and L.~Schmidt,
+  ``Robust fine-tuning of zero-shot models,'' Proc. IEEE/CVF Conference on
+  Computer Vision and Pattern Recognition (CVPR), 2022.
+
+\bibitem{oquab2024dinov2}
+M.~Oquab, T.~Darcet, T.~Moutakanni, H.V. Vo, M.~Szafraniec, V.~Khalidov,
+  P.~Fernandez, D.~Haziza, F.~Massa, A.~El-Nouby, M.~Assran, N.~Ballas,
+  W.~Galuba, R.~Howes, P.Y. Huang, S.W. Li, I.~Misra, M.~Rabbat, V.~Sharma,
+  G.~Synnaeve, H.~Xu, H.~Jegou, J.~Mairal, P.~Labatut, A.~Joulin, and
+  P.~Bojanowski, ``{DINOv2}: Learning robust visual features without
+  supervision,'' Transactions on Machine Learning Research, 2024.
+
+\bibitem{tran2018r2plus1d}
+D.~Tran, H.~Wang, L.~Torresani, J.~Ray, Y.~LeCun, and M.~Paluri, ``A closer
+  look at spatiotemporal convolutions for action recognition,'' Proc. IEEE/CVF
+  Conference on Computer Vision and Pattern Recognition (CVPR), pp.6450--6459,
+  2018.
+
+\bibitem{kay2017kinetics}
+W.~Kay, J.~Carreira, K.~Simonyan, B.~Zhang, C.~Hillier, S.~Vijayanarasimhan,
+  F.~Viola, T.~Green, T.~Back, P.~Natsev, M.~Suleyman, and A.~Zisserman, ``The
+  kinetics human action video dataset,'' arXiv preprint arXiv:1705.06950, 2017.
+
+\bibitem{efron1993bootstrap}
+B.~Efron and R.J. Tibshirani, An Introduction to the Bootstrap, Chapman and
+  Hall/CRC, 1993.
+
+\end{thebibliography}
