@@ -1,10 +1,5 @@
 \begin{thebibliography}{10}
 
-\bibitem{greco2026benchmarking}
-A.~Greco, A.V. Ricciardi, C.~Sansone, and B.~Vento, ``Benchmarking illegal
-  waste dumping detection: A public video dataset and a reference baseline,''
-  Image and Vision Computing, vol.174, p.106125, 2026.
-
 \bibitem{bouwmans2026iwdd}
 T.~Bouwmans, A.~Greco, S.~Pi{\'e}rard, A.V. Ricciardi, C.~Sansone,
   M.~Van~Droogenbroeck, and B.~Vento, ``Illegal waste dumping detection,''
@@ -74,6 +69,20 @@ A.D. Zbuce, L.~Laza, A.~Ticarat, E.~Moisi, and D.~Popescu, ``Hybrid
   video,'' Proc. IEEE/CVF Winter Conference on Applications of Computer Vision
   Workshops (WACVW), 2026.
 
+\bibitem{li2018resound}
+Y.~Li, Y.~Li, and N.~Vasconcelos, ``{RESOUND}: Towards action recognition
+  without representation bias,'' Proc. European Conference on Computer Vision
+  (ECCV), 2018.
+
+\bibitem{choi2019dance}
+J.~Choi, C.~Gao, J.C.E. Messou, and J.B. Huang, ``Why can't i dance in the
+  mall? learning to mitigate scene bias in action recognition,'' Advances in
+  Neural Information Processing Systems (NeurIPS), 2019.
+
+\bibitem{beery2018terra}
+S.~Beery, G.~Van~Horn, and P.~Perona, ``Recognition in terra incognita,'' Proc.
+  European Conference on Computer Vision (ECCV), 2018.
+
 \bibitem{radford2021clip}
 A.~Radford, J.W. Kim, C.~Hallacy, A.~Ramesh, G.~Goh, S.~Agarwal, G.~Sastry,
   A.~Askell, P.~Mishkin, J.~Clark, G.~Krueger, and I.~Sutskever, ``Learning
@@ -91,10 +100,10 @@ P.~Wu, X.~Zhou, G.~Pang, L.~Zhou, Q.~Yan, P.~Wang, and Y.~Zhang, ``{VadCLIP}:
   Adapting vision-language models for weakly supervised video anomaly
   detection,'' Proc. AAAI Conference on Artificial Intelligence, 2024.
 
-\bibitem{zanella2023anomalyclip}
+\bibitem{zanella2024anomalyclip}
 L.~Zanella, B.~Liberatori, W.~Menapace, F.~Poiesi, Y.~Wang, and E.~Ricci,
-  ``Delving into {CLIP} latent space for video anomaly recognition,'' arXiv
-  preprint arXiv:2310.02835, 2023.
+  ``Delving into {CLIP} latent space for video anomaly recognition,'' Computer
+  Vision and Image Understanding, vol.249, p.104163, 2024.
 
 \bibitem{zanella2024lavad}
 L.~Zanella, W.~Menapace, M.~Mancini, Y.~Wang, and E.~Ricci, ``Harnessing large

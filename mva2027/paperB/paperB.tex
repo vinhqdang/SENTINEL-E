@@ -1,5 +1,5 @@
 %% IEICE Transactions on Information and Systems, PAPER
-%% Paper B: scene shortcuts in illegal dumping video detection (audit)
+%% Paper B: site and time-trend confounds in illegal dumping video detection (audit)
 \documentclass[paper]{ieice}
 %\documentclass[invited]{ieice}
 %\usepackage[dvips]{graphicx}
@@ -16,8 +16,8 @@
 \theme{Image Recognition, Computer Vision}
 %\SpecialSection{}
 %\SpecialIssue{}
-\title[Scene Shortcuts in Dumping Video Detection]
-{Scene Shortcuts in Illegal Dumping Video Detection:\\An Audit of Frozen Foundation Features with Event-Sensitive Evaluation}
+\title[Site and Time-Trend Confounds in Dumping Video Detection]
+{Site and Time-Trend Confounds in Illegal Dumping Video Detection:\\An Audit of Frozen Foundation Features with Trend-Robust Controls}
 %\titlenote{}
 \authorlist{%
  \authorentry[vinh.dq4@buv.edu.vn]{Quang-Vinh DANG}{n}{labelA}\MembershipNumber{}
@@ -29,57 +29,48 @@
 \revised{2026}{12}{7}
 
 \setlength{\tabcolsep}{3.5pt}
-%% <local definitions here>
-% Red box for numbers that are not yet available. Fill from results/paperB_results.json and results/figs.
-\newcommand{\RES}[1]{%
-  \par\vspace{4pt}%
-  \begin{center}%
-  \fcolorbox{red}{red!5}{\begin{minipage}{0.94\columnwidth}\footnotesize\color{red}\textbf{[RESULT PENDING]}\ #1\end{minipage}}%
-  \end{center}%
-  \par\vspace{8pt}}
-%% </local definitions here>
 
 \begin{document}
 \maketitle
 \begin{summary}
-Illegal dumping benchmarks report video-level AUC, but a video-level score can be high for reasons unrelated to the act. We audit frozen SigLIP-B/16 and DINOv2-S features on the public Mivia-IWDD-500 split (400 training and 100 test videos, onset-only labels). A probe that sees only the first frame of each video reaches a test video AUC of 0.91 (SigLIP) and 0.94 (DINOv2) when trained on the 400 training videos, and a probe on pre-onset frames reaches 0.92 to 0.93. The cue survives scene-grouped cross-validation and a scene-disjoint test subset of 69 videos, and 14 of 16 zero-shot prompts rank training videos below chance. The audit is consistent with a scene-level cue rather than near-duplicate leakage. We propose an event-sensitive protocol with within-video onset AUC, baseline-referenced video AUC, scene-disjoint and scene-grouped evaluation, timed F1 with a 2 s tolerance, and contest-window timing. Under it, standard probes with 200 labelled videos per class track the onset weakly (onset AUC 0.62 for SigLIP, 0.65 for DINOv2). A delta probe, which subtracts each video's first-2-s mean from its features, lowers the standard video AUC to 0.62 but raises the onset AUC to 0.80 and the timed F1 from 0.20 to 0.43. We recommend reporting event-sensitive metrics next to video AUC, including a first-frame baseline, and using self-referenced features when event timing matters. The study covers one dataset, a 100-video test split and CPU-only feature extraction.
+Illegal dumping benchmarks report video-level AUC and timed F1, and both can be high for reasons unrelated to the act. We audit frozen SigLIP-B/16 and DINOv2-S features on the public Mivia-IWDD-500 split (400 training and 100 test videos, onset-only labels). A probe that sees only the first frame reaches a test video AUC of 0.91 (SigLIP) and 0.94 (DINOv2), and this cue survives grouping of near-duplicate videos. Two time-trend baselines also score well: a fixed-time alarm at 7 s reaches a timed F1 of 0.388, and a score that ramps with elapsed time reaches a within-video onset AUC of 1.0. We therefore report three controls: a contrastive onset AUC against pseudo-onsets (M1), a time-matched AUC (M2), and the paired timed-F1 difference from the fixed-time alarm (M3). At 200 labelled videos per class, standard probes, zero-shot scores, adapters, a first-frame probe and a training-free persistence rule all have M1 intervals that include zero. Only self-referenced delta probes pass M1, with gains of 0.369 (SigLIP, 95\% interval 0.24 to 0.51) and 0.174 (DINOv2, 0.02 to 0.32). No method significantly beats the fixed-time alarm. We recommend reporting M1, M3, a first-frame baseline and a fixed-time alarm next to video AUC. The onset annotations of the benchmark are what make these controls possible. The study covers one dataset, a 100-video test split and frozen features extracted on CPU.
 \end{summary}
 \begin{keywords}
-illegal dumping detection; shortcut learning; frozen foundation features; event-sensitive evaluation; surveillance video; benchmark audit
+illegal dumping detection; shortcut learning; frozen foundation features; onset detection; surveillance video
 \end{keywords}
 
 \section{Introduction}\label{sec:intro}
-Illegal waste dumping is a recurrent problem in urban districts. Municipal enforcement relies on patrols and on the review of camera footage, and manual review does not scale with the number of cameras. Video analytics can reduce this load by flagging segments for inspection. Building such a detector needs labelled footage. The act is brief, its onset must be located in time, and the negative class contains hard cases, such as pedestrians carrying bags, that resemble it in appearance.
+Illegal waste dumping is a recurrent problem in urban districts. Municipal enforcement relies on patrols and on the review of camera footage, and manual review does not scale with the number of cameras. Video analytics can flag segments for inspection, but building such a detector needs labelled footage. The act is brief, its onset must be located in time, and the negative class contains hard cases, such as pedestrians carrying bags, that resemble it in appearance.
 
-Mivia-IWDD-500 provides 500 videos with onset-only labels and hard negatives~\cite{greco2026benchmarking}. The 2026 contest on this benchmark~\cite{bouwmans2026iwdd} ranks systems by event-level metrics on a private split. Shared data and contest rules make comparisons possible, and this paper builds on both.
+Mivia-IWDD-500 provides 500 videos with onset-only labels and hard negatives. The 2026 contest overview introduces the dataset and ranks systems by event-level metrics on a private split~\cite{bouwmans2026iwdd}. The onset annotations are what make event-level evaluation possible at all, and this paper builds on them.
 
-Frozen foundation features make a simple baseline easy to construct. We trained linear probes on frozen SigLIP and DINOv2 features and scored them by video-level AUC. A probe that sees only the first frame of each video performs almost as well as the full probe. This observation prompted us to ask what the video-level score measures. A video-level AUC rewards any response that separates the two classes of videos, including a response to where or when a video was recorded. Such a response is a shortcut in the sense of shortcut learning~\cite{geirhos2020shortcut}. Datasets can carry exploitable biases of this kind, as studied by Torralba and Efros~\cite{torralba2011unbiased}.
+Frozen foundation features make a simple baseline easy to construct. We trained linear probes on frozen SigLIP and DINOv2 features and scored them by video-level AUC. A probe that sees only the first frame of each video comes within 0.07 AUC of the full probe. A video-level AUC rewards any response that separates the two classes of videos, including a response to where or when a video was recorded. Such a response is a shortcut in the sense of shortcut learning~\cite{geirhos2020shortcut}, and datasets can carry exploitable biases of this kind~\cite{torralba2011unbiased}.
 
-This paper audits frozen-feature baselines on the public split of Mivia-IWDD-500. It makes three contributions.
+The same question applies to event-level metrics. A score that rises with elapsed time, such as a fixed-time alarm, can achieve a respectable timed F1 and a high within-video onset AUC without responding to the act. Event metrics therefore need time-trend controls before they can be read as evidence of event detection.
+
+This paper audits frozen-feature baselines on the public split and makes three contributions.
 \begin{itemize}
-\item \textbf{Shortcut audit (C1).} A first-frame probe and a pre-onset probe reach video AUCs close to those of the full probe. We examine the cue with scene clusters, a scene-disjoint test subset and scene-grouped cross-validation, and we show that zero-shot prompt scores rank below chance on the training videos.
-\item \textbf{Event-sensitive protocol (C2).} Alongside video AUC, we report within-video onset AUC, baseline-referenced video AUC, scene-disjoint and scene-grouped evaluation, timed F1 with a 2 s tolerance, and contest-window timing.
-\item \textbf{Self-referenced delta probe (C3).} The probe subtracts each video's first-2-s mean from its features. At 200 labelled videos per class it lowers the video AUC of SigLIP from 0.94 to 0.62 and removes most of the scene-grouped signal, and it gives the best event tracking among the arms we tested. We recommend it for event-level use and state its trade-off in Section~\ref{sec:disc}.
+\item \textbf{Site and recording cue (C1).} A first-frame probe reaches a video AUC of 0.91 to 0.94. The cue survives grouping of near-duplicate videos, and zero-shot prompts rank training videos below chance. The source of the cue is not identified.
+\item \textbf{Time-trend controls (C2).} A fixed-time alarm and a time ramp reach high timed F1 and onset AUC, respectively. We define a trend-robust protocol with a contrastive onset AUC (M1), a time-matched AUC (M2) and a paired timed-F1 difference from the fixed-time alarm (M3).
+\item \textbf{Evaluation under the controls (C3).} Standard probes, zero-shot scores, adapters, the first-frame probe and a training-free persistence rule fail M1 at 200 labelled videos per class. Only self-referenced delta probes pass it, and none beats the fixed-time alarm on timed F1.
 \end{itemize}
-The label-efficiency curves are reported under both the standard and the event-sensitive views. We do not propose a new learning method. The delta probe is a feature transformation and a recommended evaluation practice.
+The delta probe is a feature transformation and a diagnostic. We do not claim novelty for the transformation, which is a feature-space analogue of background subtraction.
 
-Section~\ref{sec:related} reviews related work, Section~\ref{sec:data} describes the data and features, Section~\ref{sec:method} gives the audit methodology, Section~\ref{sec:results} reports the results, Section~\ref{sec:disc} discusses them and their scope, and Section~\ref{sec:concl} concludes. Model selection uses training videos only, and the test split is scored once per frozen configuration.
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:data} describes the data and features, Section~\ref{sec:method} gives the methods, Section~\ref{sec:results} reports the results, Section~\ref{sec:disc} discusses them and their scope, and Section~\ref{sec:concl} concludes. Model selection uses training videos only, and each frozen configuration is scored once on the test split.
 
 \section{Related Work}\label{sec:related}
-\paragraph{Illegal dumping detection.} Early systems used hand-designed or action-specific pipelines. Dabholkar et al.~\cite{dabholkar2017smart} described a smart illegal dumping detection system. Yun et al.~\cite{yun2019garbage} detected garbage-dumping actions in surveillance video, Kim and Cho~\cite{kim2022aidm} added spatial attention for garbage monitoring, and Yu et al.~\cite{yu2024consecutive} processed consecutive frames on an embedded storage platform. The 2026 contest~\cite{bouwmans2026iwdd} reported ten teams. Some trained video models end to end~\cite{scarrica2026garberus,kim2026kfold,almorsy2026x3d}, others used frozen encoders with temporal heads~\cite{bhat2026onset,bouwmans2026iwdd}, and others combined captions or detectors with temporal classifiers~\cite{kairanbay2026vlm,zbuce2026hybrid}. The highest F1 reported on the private split was 0.57. The contest test scenarios differ from the training scenarios, so contest figures and our public-split figures are not directly comparable. None of the entries reports how performance depends on the number of labelled videos or whether the video-level score tracks the onset.
+\paragraph{Illegal dumping detection.} Early systems used hand-designed or action-specific pipelines~\cite{dabholkar2017smart,yun2019garbage,kim2022aidm,yu2024consecutive}. The 2026 contest~\cite{bouwmans2026iwdd} gathered systems that train video models end to end~\cite{scarrica2026garberus,kim2026kfold,almorsy2026x3d}, use frozen encoders with temporal heads~\cite{bhat2026onset}, or combine captions and detectors with temporal classifiers~\cite{kairanbay2026vlm,zbuce2026hybrid}. The contest test scenarios differ from the training scenarios, so contest figures and public-split figures are not directly comparable. The contest reports event-level metrics on a private split. Our controls can be computed from the same onset labels and require no additional annotation.
 
-\paragraph{Vision-language scoring for video anomaly detection.} CLIP and SigLIP score images against text prompts~\cite{radford2021clip,zhai2023siglip}. VadCLIP~\cite{wu2024vadclip} adapts frozen CLIP features to weak video-level labels, and Zanella et al.~\cite{zanella2023anomalyclip} examined the CLIP latent space for anomaly recognition. LAVAD~\cite{zanella2024lavad} is training-free and reasons over captions, and Holmes-VAD~\cite{zhang2024holmes} uses a multimodal language model. These benchmarks supervise with video-level labels and provide no onset time. The dumping setting has onset times, hard negatives and a labelled budget of interest, so we do not transfer the anomaly protocols directly.
+\paragraph{Static-scene and site bias.} Action datasets carry static cues that classifiers can exploit~\cite{li2018resound,choi2019dance}. In camera-trap data, recognition models generalise poorly to new sites because the background and camera view are informative~\cite{beery2018terra}. Shortcut learning describes decision rules that perform well on standard benchmarks but fail under harder conditions~\cite{geirhos2020shortcut}. Our audit applies this view to a fixed-camera dumping benchmark with frozen features, and we do not claim that the same cue appears in other datasets.
 
-\paragraph{Few-shot adaptation.} A linear probe is the standard few-shot baseline for CLIP-like encoders~\cite{radford2021clip}. Tip-Adapter~\cite{zhang2022tipadapter} mixes a key-value cache with zero-shot logits, CLAP~\cite{silvarodriguez2024clap} pulls a linear head towards text weights, LP++~\cite{huang2024lppp} shows that a regularised probe is a strong baseline, and WiSE-FT~\cite{wortsman2022wiseft} interpolates between zero-shot and fine-tuned weights. We use simplified versions of these arms as baselines.
-
-\paragraph{Shortcut learning and dataset bias.} Geirhos et al.~\cite{geirhos2020shortcut} describe shortcut learning as decision rules that perform well on standard benchmarks but fail under more demanding test conditions. Torralba and Efros~\cite{torralba2011unbiased} showed that image datasets carry measurable, dataset-specific biases that classifiers can exploit. Our audit applies this view to a video benchmark with frozen features. We do not claim that the same cue appears in other datasets.
+\paragraph{Vision-language scoring and adapters.} CLIP and SigLIP score images against text prompts~\cite{radford2021clip,zhai2023siglip}, and VadCLIP~\cite{wu2024vadclip}, AnomalyCLIP~\cite{zanella2024anomalyclip}, LAVAD~\cite{zanella2024lavad} and Holmes-VAD~\cite{zhang2024holmes} adapt such models to video anomaly detection. These benchmarks supervise with video-level labels and provide no onset times. Tip-Adapter~\cite{zhang2022tipadapter}, CLAP~\cite{silvarodriguez2024clap}, LP++~\cite{huang2024lppp} and WiSE-FT~\cite{wortsman2022wiseft} are few-shot adapters. We use simplified versions of these as baselines.
 
 \section{Data and Features}\label{sec:data}
 \subsection{Dataset and splits}
-We use the 500 videos of Mivia-IWDD-500~\cite{greco2026benchmarking}. The public split has 400 training and 100 test videos, balanced between positive and negative videos. Positive videos carry an onset time in seconds, and negatives carry none. Each video also carries a static or dynamic event label and a day or night field. Table~\ref{tab:data} gives the composition. The corpus contains 3.21 hours of video, with a median length of 18.9 s (range 2.9 to 109.5 s). Onsets have a median of 7.0 s and range from 0.0 to 73.0 s, so some positives have onset at the first frame.
+We use the 500 videos of Mivia-IWDD-500~\cite{bouwmans2026iwdd}. The public split has 400 training and 100 test videos, balanced between positive and negative videos. Positive videos carry an onset time in seconds, and negatives carry none. Each video also has a static or dynamic event label and a day or night field (Table~\ref{tab:data}). The corpus contains 3.21 hours of video with a median length of 18.9 s (range 2.9 to 109.5 s). Onsets have a median of 7.0 s and range from 0.0 to 73.0 s, so some positives have onset at the first frame.
 
 \begin{table}[t]
-\caption{Composition of the public split, counted from the dataset metadata (videos, not results). Entries are day/night counts.}
+\caption{Composition of the public split, counted from the dataset metadata. Entries are day/night counts.}
 \label{tab:data}
 \begin{center}
 \footnotesize
@@ -95,41 +86,42 @@ Test  & 20 & 5  & 25 & 0  & 45  & 5 & 100 \\
 \end{table}
 
 \subsection{Frozen features}
-Each video is decoded with OpenCV and sampled at 2 fps. SigLIP-B/16 (\texttt{google/siglip-base-patch16-224}) receives the frame scaled to a 224-pixel short side and centre-cropped to $224\times224$, and yields an L2-normalised 768-dimensional embedding. DINOv2-S/14 (\texttt{facebook/dinov2-small}) receives the full frame stretched to $224\times224$, and we use its 384-dimensional CLS token after the final layer normalisation~\cite{oquab2024dinov2}. Both encoders are frozen. The causal context of a sample is the mean of the features over the samples in $(t-4\,\mathrm{s},t]$, and the classifier input concatenates the feature and its context. Zero-shot scores use the SigLIP text tower with eight positive prompts describing the dumping act and eight negative prompts describing ordinary street activity. The prompt file has SHA-256 digest \texttt{78225d115c8c1238}\allowbreak\texttt{be2fd6042a53c736}\allowbreak\texttt{0976c3c7ad47b75e}\allowbreak\texttt{6696f24fa63f7e44}, which was fixed before any test score was computed. The frame score is $s(x)=\lambda(\bar c_{+}(x)-\bar c_{-}(x))$, where $\bar c_{\pm}$ is the mean cosine similarity to the positive or negative prompts and $\lambda$ is the SigLIP logit scale. Scores are pooled causally over the last $n$ samples, with $n\in\{1,2,4,6,8,12,16\}$.
+Each video is decoded with OpenCV and sampled at 2 fps. SigLIP-B/16 (\texttt{google/siglip-base-patch16-224}) receives the frame scaled to a 224-pixel short side and centre-cropped to $224\times224$, and yields an L2-normalised 768-dimensional embedding. DINOv2-S/14 (\texttt{facebook/dinov2-small}) receives the full frame stretched to $224\times224$, and we use its 384-dimensional CLS token and, for the persistence rule, its $16\times16$ patch tokens~\cite{oquab2024dinov2}. Both encoders are frozen. The causal context of a sample is the mean of the features over $(t-4\,\mathrm{s},t]$, and the classifier input concatenates the feature and its context. Zero-shot scores use the SigLIP text tower with eight positive prompts describing the dumping act and eight negative prompts describing ordinary street activity. The prompts were fixed before any test score was computed. The frame score is $s(x)=\lambda(\bar c_{+}(x)-\bar c_{-}(x))$, where $\bar c_{\pm}$ is the mean cosine similarity to the positive or negative prompts and $\lambda$ is the SigLIP logit scale. Scores are pooled causally over the last $n$ samples, with $n\in\{1,2,4,6,8,12,16\}$.
 
-\section{Audit Methodology}\label{sec:method}
-\subsection{Shortcut probes (C1)}
-The first-frame probe takes the normalised embedding of frame 0, so each video contributes one row labelled with the video label. The pre-onset probe averages the embeddings over pre-onset frames. For positives with onset of at least 4 s it uses frames before onset minus 2 s, and for negatives it uses frames before the median training onset (7.0 s) minus 2 s. Positives with onset below 4 s are excluded, which leaves 156 training and 38 test positives together with all negatives. Both probes are class-balanced L2-regularised logistic regressions. The regularisation strength $C\in\{0.1,1,10,100,1000\}$ is chosen by five-fold stratified cross-validation on the 400 training videos, the model is refitted on all training videos, and the test split is scored once.
+\section{Methods}\label{sec:method}
+\subsection{Shortcut probes and scene clusters (C1)}
+The first-frame probe takes the normalised embedding of frame 0, so each video contributes one row. The pre-onset probe averages the embeddings over pre-onset frames: for positives with onset of at least 4 s it uses frames before onset minus 2 s, and for negatives it uses frames before the median training onset (7.0 s) minus 2 s. Both probes are class-balanced L2-regularised logistic regressions. The regularisation strength $C\in\{0.1,1,10,100,1000\}$ is chosen by five-fold stratified cross-validation on the 400 training videos, the model is refitted on all training videos, and the test split is scored once.
 
-\subsection{Scene clusters and scene-disjoint evaluation}
-Each video is described by the temporal median of its L2-normalised DINOv2-S CLS embeddings, re-normalised. Videos are clustered by average-linkage hierarchical clustering with cosine distance, and the cluster cut is a distance threshold. We report cuts 0.05, 0.10 and 0.15 and use 0.10 as the main cut, which yields 372 clusters over all 500 videos. Label purity is the fraction of videos that carry the majority label of their cluster. The scene-disjoint subset contains the test videos whose maximum cosine similarity to any training descriptor is at most 0.9, which gives 69 videos (40 positive and 29 negative). Scene-grouped cross-validation uses five GroupKFold folds over all 500 videos, with the scene clusters as groups. Inside each training fold, a four-fold GroupKFold selects $C$ and the pooling window $n$ by mean video AUC. The scene-grouped estimate includes test videos and is therefore separate from the scoring split.
+Scene clusters describe each video by the temporal median of its DINOv2 CLS embeddings, re-normalised, and cluster these by average-linkage hierarchical clustering with cosine distance. The main cut is 0.10. Scene-grouped cross-validation uses five GroupKFold folds over all 500 videos with the clusters as groups. Within each outer training fold, $C$ is chosen by four-fold GroupKFold on mean AUC. A scene-disjoint subset contains the test videos whose maximum cosine similarity to any training descriptor is at most 0.9 (69 videos, 40 positive and 29 negative). The coarser cuts 0.20 to 0.50 are used only as a sensitivity check.
 
-\subsection{Event-sensitive metrics (C2)}
-Each metric below targets the timing of the act rather than the presence of a scene cue.
+\subsection{Event metrics and trend controls}
+The within-video onset AUC (OAUC) is computed on the 38 test positives with onset of at least 4 s. Frames at or after onset are positive, and frames before onset minus 2 s are negative. Timed F1 counts a positive video as a true positive if its first alarm is at or after onset minus 2 s. Contest-window F1 uses the window $[\text{onset}-5\,\mathrm{s},\ \text{onset}+10\,\mathrm{s}]$ as in the contest overview~\cite{bouwmans2026iwdd}.
+
+Two time-trend baselines are added. The fixed-time alarm raises an alarm at $t_0$, chosen on a 0.5 s grid by timed F1 on the training videos ($t_0=7.0$ s). The time ramp scores each frame by its elapsed time, so its alarm is also a fixed-time alarm with a threshold chosen on training data. The random score $U(0,1)$ has its threshold chosen the same way.
+
+The trend-robust controls are as follows.
 \begin{description}
-\item[E1: within-video onset AUC.] For each positive test video with onset of at least 4 s (38 videos), frames at or after onset are scored as positive, and frames before onset minus 2 s as negative. The AUC is computed on the pooled frame scores of that video and then averaged over videos. We report 95\% bootstrap intervals over videos with 2000 resamples. A constant per-video offset leaves this ranking unchanged, so a score that encodes only scene identity has no within-video onset signal.
-\item[E2: baseline-referenced video AUC.] The video score is $\max_t s(t)-\overline{s(t)}_{t<2\,\mathrm{s}}$, the peak pooled score minus the mean over the first 2 s. The score is computed for all 100 test videos.
-\item[E3: scene-disjoint subset.] Video AUC and timed F1 on the 69 scene-disjoint test videos, with the threshold frozen on the training videos.
-\item[E4: scene-grouped cross-validation.] Mean and standard deviation of the five held-out fold AUCs over all 500 videos, with the scene clusters as groups.
-\item[E5: timed F1.] A positive video is a true positive if its first alarm is at or after onset minus 2 s. An earlier first alarm on a positive video, and any alarm on a negative video, is a false positive.
-\item[E6: contest-window timing.] Following the 2026 contest overview~\cite{bouwmans2026iwdd}, an alarm on a positive video is a true positive if it lies in $[\text{onset}-5\,\mathrm{s},\ \text{onset}+10\,\mathrm{s}]$, and the contest F1 and the normalised delay $D_{\text{norm}}$ are computed from these counts. The contest takes the first frame in which the act is visible as the reference instant, while we take the onset label.
+\item[M1: contrastive onset AUC.] For each positive test video with onset of at least 4 s, OAUC is computed as above. For each negative test video, the same AUC is computed against 20 pseudo-onsets drawn from the 156 training positive onsets of at least 4 s (restricted to pseudo-onsets at most one second before the video end). M1 is the mean positive OAUC minus the mean negative pseudo-onset OAUC. Because both sides share the same scene and time trend, a score that only tracks time or scene identity has an M1 near zero.
+\item[M2: time-matched AUC.] Positive frames at or after onset are compared with all negative frames, within 1 s bins of elapsed time, and the bin AUCs are averaged with positive-frame weights. Chance is 0.5, and the ramp gives 0.503. M2 removes the time trend but still compares different videos, so a scene-level class difference can raise it.
+\item[M3: paired timed-F1 difference.] The timed F1 of an arm minus the timed F1 of the fixed-time alarm, with paired video resampling.
 \end{description}
+Intervals are 95\% percentile bootstrap intervals over videos with 2000 resamples. M1 resamples positives and negatives independently. For the ten-draw arms, per-video values are averaged over draws before resampling.
 
-\subsection{Self-referenced (delta) features (C3)}
-The delta probe replaces each feature by its difference from the video's own baseline. For sample $t$, the input is the concatenation of $x_t-\bar x_{t<2\,\mathrm{s}}$ and $\mathrm{ctx}_t-\overline{\mathrm{ctx}}_{t<2\,\mathrm{s}}$, where the bars denote means over the samples of the first 2 s of the same video. The baseline is causal, so it uses only frames available at the start of the video. The probe is trained with the same selection procedure as the standard probes. The method assumes that the first 2 s contain no dumping. This assumption fails for positives whose onset lies in the first 2 s, and the audit does not quantify how many positives are affected.
+\subsection{Arms and label-efficiency protocol}
+The full probe is the linear probe above, applied to frame features and context. The zero-shot arm is scored in its train-calibrated and label-free forms. The adapter arms are simplified versions of CLAP, Tip-Adapter and WiSE-FT on SigLIP features (labelled CLAP-style, Tip-lite and WiSE-style in Table~\ref{tab:arms}). The first-frame probe is the C1 probe, and the delta probe is described below.
 
-\subsection{Label-efficiency protocol}
-For each $k\in\{5,10,20,50,100,200\}$ and each draw $d\in\{0,\dots,9\}$, we sample $k$ positive and $k$ negative training videos without replacement, with a seed fixed by $(k,d)$. For $k=200$ the whole training class is labelled, so the ten draws differ only in their cross-validation partitions. Within a draw, $C$, the pooling window and the threshold are selected by stratified five-fold cross-validation over the $2k$ labelled videos, and the final model is refitted on all of them. The first-frame and delta arms use the same draws and selection procedure, and the zero-shot arm is scored in its calibrated and label-free forms. The label-efficiency curves are reported under both the standard video AUC and the event-sensitive metrics.
+The training-free persistence rule (Paper B baseline) needs no labels other than the training-selected hyper-parameters. For each DINOv2 patch or for the CLS token, novelty is $1-\cos$ between the current feature and a reference. The reference is initialised at the first sample (frame 0) and updated slowly (exponential moving average with rate $\alpha$), but only where the cell is not novel. For the pixel variant, each $5\times5$-pixel block has as novelty the foreground fraction of a background-subtraction model (MOG2, long-memory setting). A cell is persistent after its novelty exceeds $\tau$ for $P$ seconds. The frame score is the largest 4-connected area of persistent cells, and the video score is its maximum over time. An alarm fires when the area reaches a threshold $a$. The selected settings are $\tau=0.05$, $\alpha=0.02$, $P=6$ s and $a=2$ patches for DINOv2, $\tau=0.3$, $P=6$ s and $a=20$ blocks for the pixel model, and $\tau=0.03$, $\alpha=0.02$, $P=6$ s for CLS. The selection grid was not extended after any test output was seen, and $P=6$ s lies at its upper edge.
 
-\subsection{Code and outputs}
-The audit runs on CPU and reuses the feature cache of the main study. \texttt{audit\_c1.py} computes the C1 probes and the scene clusters, \texttt{audit\_c2.py} computes E1 to E4, \texttt{audit\_kshot.py} runs the first-frame and delta arms over the ten draws, \texttt{audit\_figs.py} draws the figures, and \texttt{audit\_report.py} writes the audit report. Shared definitions are in \texttt{audit\_common.py}. The outputs are \texttt{c1\_shortcut.json}, \texttt{c2\_arms.json} and \texttt{c2\_groupcv.json}, from which every number in Section~\ref{sec:results} is copied.
+The delta probe replaces each feature by its difference from the video's own baseline. For frame $t$, the input is the concatenation of $x_t-\bar x_{t<2\,\mathrm{s}}$ and $\mathrm{ctx}_t-\overline{\mathrm{ctx}}_{t<2\,\mathrm{s}}$, where the bars are means over the first 2 s of the same video. The baseline is causal. The method assumes that the first 2 s contain no dumping, which fails for positives with onset in the first 2 s.
+
+For each $k\in\{5,10,20,50,100,200\}$ and each of ten draws, we sample $k$ positive and $k$ negative training videos without replacement, with a seed fixed by $(k,d)$. At $k=200$ the whole training class is used, so the draws differ only in their cross-validation partitions. Within a draw, $C$ and the thresholds are chosen by stratified five-fold cross-validation over the $2k$ labelled videos, and the model is refitted on all of them. The first-frame and delta arms use the same draws. Selection by cross-validated timed F1 is noisy at small $k$; when $C$ is chosen by cross-validated AUC instead, the frame-0 probe at $k=200$ reaches 0.914 (SigLIP) and 0.938 (DINOv2), the values in Table~\ref{tab:c1}.
 
 \section{Results}\label{sec:results}
-\subsection{C1: shortcut evidence}
-Table~\ref{tab:c1} shows that the frame-level probes reach high video AUC from a single frame. On the 400 training videos, the first-frame probe has a five-fold cross-validation AUC of 0.893 (SigLIP) and 0.901 (DINOv2). The pre-onset probe, which never sees the frames at or after onset of its positives, has a cross-validation AUC of 0.896 (SigLIP) and 0.917 (DINOv2). Scored on frame 0 alone, the first-frame probe reaches test AUCs of 0.914 (SigLIP) and 0.938 (DINOv2) on the 100 test videos, and the pre-onset probe reaches 0.924 and 0.928 on its 88-video test subset. When the first-frame probe is applied to every frame and the maximum is taken, as in the protocol, its AUC at $k=200$ is 0.876 (SigLIP) and 0.892 (DINOv2), as shown in Section~\ref{sec:event}.
+\subsection{C1: site and recording cue}
+Table~\ref{tab:c1} shows that the frame-level probes reach high video AUC from a single frame. On the 400 training videos the first-frame probe has a five-fold cross-validation AUC of 0.893 (SigLIP) and 0.901 (DINOv2). The pre-onset probe, which never sees frames at or after onset of its positives, has a cross-validation AUC of 0.896 and 0.917. On the test split, the first-frame probe reaches 0.914 and 0.938 when scored on frame 0 alone, and the pre-onset probe reaches 0.924 and 0.928 on its 88-video subset. Under the label-efficiency protocol, where $C$ is chosen by timed F1, the same frame-0 probe at $k=200$ has a video AUC of 0.876 (SigLIP) and 0.892 (DINOv2). The two sets of values differ only in the selection criterion.
 
 \begin{table}[t]
-\caption{Shortcut probes on frame features with one training row per video. Cross-validation (CV) is five-fold on the 400 training videos. Test AUC uses one refit and one scoring of the 100 test videos, or 88 for the pre-onset probe. Source: results/audit/\allowbreak AUDIT.md, C1 table.}
+\caption{Shortcut probes on frame features with one training row per video. CV is five-fold on the 400 training videos. Test AUC uses one refit and one scoring of the 100 test videos, or 88 for the pre-onset probe.}
 \label{tab:c1}
 \begin{center}
 \footnotesize
@@ -146,202 +138,85 @@ Pre-onset & DINOv2 & 0.917$\pm$0.022 & 0.914 & 0.928 & 88 (38) \\
 \end{center}
 \end{table}
 
-The cue is not limited to near-duplicate videos. Scene-grouped cross-validation over all 500 videos (Table~\ref{tab:group}) gives mean fold AUCs of 0.902 for the full SigLIP probe and 0.902 for its first-frame version, and 0.922 and 0.918 for the DINOv2 pair. On the scene-disjoint subset at $k=200$, the first-frame probe keeps an AUC of 0.846 (SigLIP) and 0.856 (DINOv2), against 0.924 and 0.921 for the full probe (Table~\ref{tab:arms}). The audit therefore supports a cue that persists on videos with no training neighbour above similarity 0.9. It does not identify the source of the cue, such as the camera site or the recording setting.
+The cue is not limited to near-duplicate videos. Scene-grouped cross-validation at the main cut gives mean fold AUCs of 0.902 (SigLIP) and 0.918 (DINOv2) for the frame-0 probe, against 0.902 and 0.922 for the full probes. Coarser grouping does not remove the cue: at cuts 0.20, 0.30, 0.40 and 0.50, which give 302, 235, 171 and 109 groups, the frame-0 fold AUCs are 0.891, 0.882, 0.883 and 0.868 for SigLIP and 0.888, 0.867, 0.887 and 0.854 for DINOv2. On the scene-disjoint subset at $k=200$, the frame-0 probe keeps an AUC of 0.846 (SigLIP) and 0.856 (DINOv2), against 0.924 and 0.921 for the full probes.
 
-\begin{table}[t]
-\caption{Scene-grouped five-fold cross-validation over all 500 videos (E4). Groups are the 372 scene clusters at cut 0.10. Fold AUC is the mean and standard deviation of the five held-out fold AUCs; pooled AUC is computed over all held-out predictions. Source: results/audit/\allowbreak c2\_groupcv.json.}
-\label{tab:group}
-\begin{center}
-\footnotesize
-\begin{tabular}{l|cc}
-\hline
-Probe & Fold AUC & Pooled AUC \\
-\hline
-Full SigLIP & 0.902$\pm$0.016 & 0.897 \\
-First-frame SigLIP & 0.902$\pm$0.017 & 0.901 \\
-Delta SigLIP & 0.557$\pm$0.077 & 0.557 \\
-Full DINOv2 & 0.922$\pm$0.018 & 0.918 \\
-First-frame DINOv2 & 0.918$\pm$0.032 & 0.917 \\
-Delta DINOv2 & 0.588$\pm$0.031 & 0.559 \\
-\hline
-\end{tabular}
-\end{center}
-\end{table}
+The clusters are informative but fine-grained. At cut 0.10 there are 372 clusters, of which 305 are singletons. Only 25 clusters contain at least three videos (111 videos in total), and 21 of them are label-pure. Under 1000 random label permutations with the clusters held fixed, the mean number of pure clusters with at least three videos is 3.85 (95th percentile 7). The label of each video's nearest neighbour agrees with its own label for 0.83 of the 500 videos, against 0.5 by chance. Overall label purity is inflated by the singletons and is not reported as evidence. Of the test videos, 30\% share a cluster with a training video and 31\% have a training neighbour above similarity 0.9. Because grouping is fine-grained, we cannot say that the cue is independent of the recording site.
 
-The scene clusters are label-pure. At cut 0.10 there are 372 clusters, of which 305 are singletons, and 21 of the 25 clusters with at least three videos are pure. Overall label purity is 0.97, and the label of each video's nearest other video agrees with its own label for 0.83 of the 500 videos (Figure~\ref{fig:purity}). Of the test videos, 30\% share a cluster with a training video, 31\% have a training neighbour with similarity above 0.9, and 26\% have one above 0.95.
+Two simple metadata cues do not explain the probe. Video duration has a training AUC of 0.681 for the shorter-means-positive orientation, but a test AUC of 0.546 (95\% interval 0.429 to 0.660). The night indicator has a training AUC of 0.575 and a test AUC of 0.500 (0.441 to 0.558). Both orientations were fixed on training videos. The median duration is 14.8 s for positives and 25.7 s for negatives. The cue is therefore not reducible to these two fields, and its source remains open.
 
-\begin{figure}[t]
-\begin{center}
-\includegraphics[width=0.78\columnwidth]{figs/fig_iii_scene_purity.png}
-\end{center}
-\caption{Scene-cluster label purity at three distance cuts. Blue: fraction of all 500 videos whose label is the cluster majority. Orange: fraction of clusters with at least three videos whose members all share one label. Source: results/audit/\allowbreak figs.}
-\label{fig:purity}
-\end{figure}
+The zero-shot prompts also rank in the wrong direction. Of the 16 SigLIP prompts, 14 have a training AUC below 0.5 under max pooling, with individual AUCs between 0.25 and 0.57. On the test split the calibrated zero-shot score has an AUC of 0.27 (95\% interval 0.18 to 0.37). A prompt score that follows scene-level appearance would produce this pattern, but we did not test that explanation directly.
 
-\subsection{Zero-shot inversion}
-The zero-shot prompts also rank in the wrong direction. Of the 16 prompts, 14 have a training AUC below 0.5 under max pooling over frames, and 13 do so under mean pooling. Under max pooling, the individual AUCs lie between 0.25 and 0.57. On the test split, the calibrated zero-shot score has an AUC of 0.27 (95\% bootstrap interval 0.18 to 0.37), and the label-free score has an AUC of 0.26. The inversion is consistent with the cue, since a prompt score that follows scene-level appearance would rank videos by their scene and not by the act. The audit does not test this explanation directly.
+\subsection{C2: time-trend confounds}
+The fixed-time alarm at $t_0=7.0$ s reaches a timed F1 of 0.388 on the test split (0.383 on training videos). The time ramp reaches an OAUC of 1.000 for positives, because elapsed time separates each positive's post-onset frames from its pre-onset frames in every video. The ramp's M1 is zero, because its pseudo-onset negatives reach the same OAUC of 1.000, which is what M1 is designed to reveal. Its M2 is 0.503, the chance level for a time-only score. The standard full probes reach an M2 of 0.97 at $k=200$, which shows that time-matched comparisons between different videos are also affected by class-level differences in time.
 
-\begin{table}[t]
-\caption{Zero-shot SigLIP prompts on the 400 training videos. AUC is computed on the max-pooled and on the mean-pooled frame score. Fourteen of the 16 max-pooled AUCs lie below 0.5. Source: results/audit/\allowbreak c1\_shortcut.json.}
-\label{tab:prompts}
-\begin{center}
-\footnotesize
-\begin{tabular}{r|l|p{0.45\columnwidth}|cc}
-\hline
-Idx & Kind & Prompt & AUC max & AUC mean \\
-\hline
-0 & pos & a person dumping garbage on the street & 0.321 & 0.354 \\
-1 & pos & someone throwing a bag of trash on the ground & 0.304 & 0.336 \\
-2 & pos & a person illegally dumping waste in a public place & 0.273 & 0.309 \\
-3 & pos & a man leaving household rubbish next to a road & 0.394 & 0.431 \\
-4 & pos & a person unloading furniture on the side of the street & 0.302 & 0.338 \\
-5 & pos & someone dumping old furniture and boxes on the pavement & 0.365 & 0.413 \\
-6 & pos & a car stopping and a person throwing rubbish onto the roadside & 0.377 & 0.424 \\
-7 & pos & a person discarding a sack of waste beside a container & 0.251 & 0.267 \\
-8 & neg & a normal street scene & 0.376 & 0.413 \\
-9 & neg & people walking on a street & 0.395 & 0.432 \\
-10 & neg & a parked car on a street & 0.425 & 0.439 \\
-11 & neg & a person carrying a bag & 0.503 & 0.593 \\
-12 & neg & an empty pavement & 0.572 & 0.628 \\
-13 & neg & a person standing on a sidewalk & 0.404 & 0.445 \\
-14 & neg & cars driving on a road & 0.486 & 0.534 \\
-15 & neg & a clean street with no litter & 0.432 & 0.474 \\
-\hline
-\end{tabular}
-\end{center}
-\end{table}
-
-\subsection{Event-sensitive view at $k=200$}\label{sec:event}
-Table~\ref{tab:arms} reports every arm at 200 labelled videos per class under the standard metrics and under E1 to E3 and E5. The standard full probes have the highest video AUC (0.942 for both encoders), but their within-video onset AUC is 0.616 for SigLIP and 0.651 for DINOv2, and their timed F1 is 0.200 and 0.208. The first-frame probes fall below the full probes on video AUC (0.876 and 0.892). Under E2, their baseline-referenced AUC is 0.375 for SigLIP and 0.509 for DINOv2, which is consistent with a ranking that is dominated by a per-video offset that the baseline removes.
-
-The delta probe has the lowest video AUC among the trained arms (0.621 for SigLIP and 0.651 for DINOv2), but it has the highest onset AUC of all arms (0.797 for SigLIP, with interval 0.704 to 0.884, and 0.734 for DINOv2, against at most 0.651 for the other arms) and the highest timed F1 of all arms (0.427 for SigLIP and 0.410 for DINOv2, against at most 0.230 for the other arms). Its E2 AUC is 0.668 for SigLIP and 0.695 for DINOv2, above the full probes, and its scene-grouped AUC falls to 0.557 for SigLIP and 0.588 for DINOv2. The contest-window F1 is not computed for the delta probe in the audit.
+\subsection{C3: trend-robust comparison at $k=200$}
+Table~\ref{tab:arms} reports every arm at 200 labelled videos per class under the standard metrics, the onset AUC and the three controls. The standard probes have the highest video AUC (0.942 for both encoders), but their M1 intervals include zero and their timed F1 is 0.200 and 0.208, below the fixed-time alarm. The first-frame probes and the zero-shot and adapter arms also have M1 intervals that include zero. The first-frame timed F1 is low by construction, because a frame-0 score can alarm only at $t=0$. With the same threshold applied to the all-frame series, it reaches 0.104 (SigLIP) and 0.151 (DINOv2), with $\Delta$F1 of $-$0.285 [$-$0.421, $-$0.135] and $-$0.237 [$-$0.376, $-$0.086]. The training-free persistence rule has a high onset AUC (0.902 for DINOv2) but an M1 of 0.006 (interval $-0.054$ to 0.062), so its onset AUC is no larger than the pseudo-onset comparison within the same videos. Its M3 is negative for all three representations, and none of the differences is significant.
 
 \begin{table*}[t]
-\caption{Arms at $k=200$ labelled videos per class (zero-shot arms do not depend on $k$). Video AUC and timed F1 are the standard protocol values, mean over draws. E1 is the within-video onset AUC over 38 eligible positives, with bootstrap 95\% interval over videos. E2 is the baseline-referenced video AUC over 100 test videos. E3 is the video AUC and timed F1 on the 69 scene-disjoint test videos. For $k=200$ the spread over draws reflects only cross-validation partitions. Delta rows are the C3 probe. Source: results/audit/\allowbreak AUDIT.md, C2 table.}
+\caption{Arms at $k=200$ labelled videos per class (zero-shot and persistence arms are label-free). Video AUC is the standard protocol value on 100 test videos. OAUC is the within-video onset AUC of the positives (38 eligible). M1 is the gain over pseudo-onset negatives, M2 the time-matched AUC, and $\Delta$F1 the timed F1 minus that of the fixed-time alarm. Intervals are 95\% bootstrap intervals over videos. Delta rows are the C3 probe, and persistence rows are the training-free baseline.}
 \label{tab:arms}
 \begin{center}
 \footnotesize
-\begin{tabular}{l|cc|ccc|cc}
+\begin{tabular}{l|cc|c|c|c|c}
 \hline
-Arm & Video AUC & Timed F1 & E1 onset AUC [95\% CI] & E2 base-ref. AUC & E3 disjoint AUC & E3 disjoint F1 \\
+Arm & Video AUC & Timed F1 & OAUC & M1 gain [95\% CI] & M2 [95\% CI] & $\Delta$F1 [95\% CI] \\
 \hline
-ZS-cal (zero-shot, train-calibrated) & 0.269 & 0.122 & 0.544 [0.456, 0.639] & 0.450 & 0.236 & 0.176 \\
-ZS-0 (zero-label) & 0.261 & 0.153 & 0.540 [0.457, 0.627] & 0.403 & 0.228 & 0.220 \\
-LP SigLIP & 0.942$\pm$0.001 & 0.200$\pm$0.045 & 0.616 [0.513, 0.713] & 0.496$\pm$0.006 & 0.924$\pm$0.000 & 0.235$\pm$0.062 \\
-LP DINOv2 & 0.942$\pm$0.001 & 0.208$\pm$0.042 & 0.651 [0.543, 0.756] & 0.575$\pm$0.014 & 0.921$\pm$0.001 & 0.223$\pm$0.038 \\
-CLAP-style SigLIP & 0.923$\pm$0.002 & 0.230$\pm$0.051 & 0.578 [0.490, 0.670] & 0.456$\pm$0.024 & 0.885$\pm$0.002 & 0.241$\pm$0.029 \\
-Tip-lite SigLIP & 0.846$\pm$0.035 & 0.136$\pm$0.015 & 0.543 [0.450, 0.633] & 0.373$\pm$0.030 & 0.745$\pm$0.064 & 0.173$\pm$0.020 \\
-WiSE SigLIP & 0.861$\pm$0.001 & 0.184$\pm$0.022 & 0.594 [0.505, 0.684] & 0.462$\pm$0.024 & 0.781$\pm$0.001 & 0.214$\pm$0.022 \\
-First-frame SigLIP (C1) & 0.876$\pm$0.000 & 0.092$\pm$0.001 & 0.469 [0.391, 0.546] & 0.375$\pm$0.000 & 0.846$\pm$0.001 & 0.111$\pm$0.002 \\
-First-frame DINOv2 (C1) & 0.892$\pm$0.003 & 0.119$\pm$0.009 & 0.541 [0.452, 0.629] & 0.509$\pm$0.001 & 0.856$\pm$0.002 & 0.142$\pm$0.010 \\
-\textbf{Delta SigLIP (C3)} & 0.621$\pm$0.001 & \textbf{0.427$\pm$0.016} & \textbf{0.797 [0.704, 0.884]} & 0.668$\pm$0.001 & 0.612$\pm$0.003 & 0.393$\pm$0.011 \\
-\textbf{Delta DINOv2 (C3)} & 0.651$\pm$0.000 & 0.410$\pm$0.029 & 0.734 [0.625, 0.839] & 0.695$\pm$0.003 & 0.672$\pm$0.012 & 0.447$\pm$0.043 \\
+Fixed-time alarm ($t_0=7$ s) & -- & 0.388 & -- & -- & -- & reference \\
+Time ramp $s(t)=t$ & -- & 0.388 & 1.000 & 0.000 [0.000, 0.000] & 0.503 [0.500, 0.506] & 0.000 [0.000, 0.000] \\
+Random score $U(0,1)$ & -- & 0.330 & 0.503 & 0.020 [$-$0.043, 0.084] & 0.497 [0.478, 0.521] & $-$0.058 [$-$0.188, 0.067] \\
+Zero-shot SigLIP (calibrated) & 0.269 & 0.122 & 0.544 & $-$0.020 [$-$0.130, 0.094] & 0.314 [0.198, 0.455] & $-$0.266 [$-$0.391, $-$0.142] \\
+Zero-shot SigLIP (label-free) & 0.261 & 0.153 & 0.540 & $-$0.009 [$-$0.109, 0.096] & 0.316 [0.201, 0.455] & $-$0.236 [$-$0.358, $-$0.112] \\
+Linear probe SigLIP & 0.942 & 0.200 & 0.616 & 0.073 [$-$0.060, 0.204] & 0.969 [0.935, 0.992] & $-$0.188 [$-$0.320, $-$0.048] \\
+Linear probe DINOv2 & 0.942 & 0.208 & 0.651 & 0.071 [$-$0.066, 0.209] & 0.965 [0.929, 0.990] & $-$0.181 [$-$0.323, $-$0.039] \\
+CLAP-style SigLIP & 0.923 & 0.230 & 0.578 & 0.030 [$-$0.091, 0.156] & 0.946 [0.898, 0.980] & $-$0.158 [$-$0.297, $-$0.014] \\
+Tip-lite SigLIP & 0.846 & 0.136 & 0.543 & $-$0.016 [$-$0.130, 0.100] & 0.890 [0.815, 0.948] & $-$0.252 [$-$0.402, $-$0.100] \\
+WiSE-style SigLIP & 0.861 & 0.184 & 0.594 & 0.030 [$-$0.085, 0.151] & 0.890 [0.809, 0.950] & $-$0.204 [$-$0.340, $-$0.065] \\
+First-frame SigLIP & 0.876 & 0.092 & 0.469 & 0.028 [$-$0.087, 0.135] & 0.909 [0.837, 0.962] & $-$0.297 [$-$0.437, $-$0.143] \\
+First-frame DINOv2 & 0.892 & 0.119 & 0.541 & 0.081 [$-$0.027, 0.191] & 0.917 [0.850, 0.966] & $-$0.269 [$-$0.408, $-$0.115] \\
+Persistence DINOv2 (training-free) & 0.424 & 0.352 & 0.902 & 0.006 [$-$0.054, 0.062] & 0.380 [0.270, 0.511] & $-$0.036 [$-$0.092, 0.010] \\
+Persistence pixel MOG2 (training-free) & 0.421 & 0.379 & 0.863 & $-$0.023 [$-$0.091, 0.040] & 0.402 [0.294, 0.531] & $-$0.010 [$-$0.090, 0.065] \\
+Persistence CLS (training-free) & 0.466 & 0.342 & 0.889 & $-$0.004 [$-$0.071, 0.056] & 0.424 [0.307, 0.560] & $-$0.047 [$-$0.156, 0.056] \\
+\textbf{Delta SigLIP (C3)} & 0.621 & \textbf{0.427} & \textbf{0.797} & \textbf{0.369 [0.239, 0.506]} & 0.748 [0.649, 0.835] & 0.039 [$-$0.094, 0.173] \\
+\textbf{Delta DINOv2 (C3)} & 0.651 & \textbf{0.410} & \textbf{0.734} & \textbf{0.174 [0.023, 0.320]} & 0.677 [0.561, 0.787] & 0.022 [$-$0.108, 0.149] \\
 \hline
 \end{tabular}
 \end{center}
 \end{table*}
 
-\subsection{Label efficiency under both views}
-Figure~\ref{fig:vid} shows video AUC against $k$ for the full probe, the first-frame probe and the delta probe. At $k=5$ the full and first-frame SigLIP probes are equal (0.788 for both), and the full probe pulls ahead as $k$ grows. The delta probe is near chance at $k=5$ (0.492 for SigLIP) and reaches 0.621 at $k=200$. Figure~\ref{fig:onset} shows within-video onset AUC against $k$. The full probes stay between 0.494 and 0.616 (SigLIP) and between 0.540 and 0.651 (DINOv2). The first-frame probes stay between 0.469 and 0.541. The delta probes rise from 0.511 and 0.559 at $k=5$ to 0.797 and 0.734 at $k=200$, and they exceed 0.70 from $k=100$ onwards. At $k=200$ the bootstrap intervals of the SigLIP delta and full probes overlap between 0.704 and 0.713, and we did not compute a paired test for this comparison.
+The delta probe has the lowest video AUC of the trained arms (0.621 and 0.651) and the highest onset AUC (0.797 and 0.734). Its M1 interval excludes zero for SigLIP (0.369, 0.239 to 0.506) and for DINOv2 (0.174, 0.023 to 0.320). Its M2 values are 0.748 and 0.677, which lie below the full probes, so the delta probe is less affected by class-level time differences. Its timed F1 is the highest of the arms, but its $\Delta$F1 intervals include zero. No arm has a $\Delta$F1 interval above zero, so none significantly beats the fixed-time alarm.
 
-\begin{table}[t]
-\caption{Label budget: video AUC, within-video onset AUC (E1) and scene-disjoint video AUC (E3) by $k$, mean over ten draws (for $k=200$ the spread reflects partitions only). Full = linear probe; first-frame = C1 probe; delta = C3 probe. Source: results/audit/\allowbreak AUDIT.md, C2 table.}
-\label{tab:budget}
-\begin{center}
-\footnotesize
-{\setlength{\tabcolsep}{2.5pt}\begin{tabular}{l|cccccc}
-\hline
-Arm & $k=5$ & $k=10$ & $k=20$ & $k=50$ & $k=100$ & $k=200$ \\
-\hline
-\multicolumn{7}{l}{\textit{Video AUC}} \\
-Full SigLIP & 0.788 & 0.819 & 0.882 & 0.905 & 0.922 & 0.942 \\
-First-frame SigLIP & 0.788 & 0.829 & 0.861 & 0.871 & 0.876 & 0.876 \\
-Delta SigLIP & 0.492 & 0.539 & 0.562 & 0.562 & 0.602 & 0.621 \\
-Full DINOv2 & 0.776 & 0.813 & 0.864 & 0.897 & 0.915 & 0.942 \\
-First-frame DINOv2 & 0.786 & 0.825 & 0.859 & 0.883 & 0.890 & 0.892 \\
-Delta DINOv2 & 0.502 & 0.562 & 0.536 & 0.566 & 0.628 & 0.651 \\
-\hline
-\multicolumn{7}{l}{\textit{Within-video onset AUC (E1)}} \\
-Full SigLIP & 0.494 & 0.541 & 0.523 & 0.540 & 0.594 & 0.616 \\
-First-frame SigLIP & 0.490 & 0.493 & 0.485 & 0.477 & 0.478 & 0.469 \\
-Delta SigLIP & 0.511 & 0.598 & 0.626 & 0.606 & 0.721 & 0.797 \\
-Full DINOv2 & 0.545 & 0.540 & 0.541 & 0.546 & 0.590 & 0.651 \\
-First-frame DINOv2 & 0.517 & 0.534 & 0.512 & 0.525 & 0.533 & 0.541 \\
-Delta DINOv2 & 0.559 & 0.617 & 0.603 & 0.651 & 0.739 & 0.734 \\
-\hline
-\multicolumn{7}{l}{\textit{Scene-disjoint video AUC (E3, 69 videos)}} \\
-Full SigLIP & 0.764 & 0.798 & 0.856 & 0.879 & 0.892 & 0.924 \\
-First-frame SigLIP & 0.762 & 0.796 & 0.826 & 0.832 & 0.841 & 0.846 \\
-Delta SigLIP & 0.534 & 0.574 & 0.603 & 0.618 & 0.614 & 0.612 \\
-Full DINOv2 & 0.741 & 0.766 & 0.822 & 0.861 & 0.880 & 0.921 \\
-First-frame DINOv2 & 0.755 & 0.775 & 0.815 & 0.841 & 0.853 & 0.856 \\
-Delta DINOv2 & 0.527 & 0.611 & 0.559 & 0.581 & 0.679 & 0.672 \\
-\hline
-\end{tabular}}
-\end{center}
-\end{table}
+\subsection{Label budget}
+Figure~\ref{fig:trend} shows M1 and $\Delta$F1 against $k$ for the delta probes and the full SigLIP probe. The M1 gain of the delta probes grows with $k$. For SigLIP it is positive at $k\geq 10$, and for DINOv2 at $k=10$, 50, 100 and 200. The full probe stays between 0.03 and 0.09 at every $k$, and its interval always includes zero. The $\Delta$F1 of the delta probes is negative at small $k$, and its point estimate becomes positive only at $k=100$ (DINOv2) and $k=200$ (both encoders). Every $\Delta$F1 interval includes zero.
 
 \begin{figure*}[t]
 \begin{center}
-\includegraphics[width=0.92\textwidth]{figs/fig_i_video_auc_vs_k.png}
+\includegraphics[width=0.92\textwidth]{figs/fig_trend_vs_k.png}
 \end{center}
-\caption{Video AUC against $k$ on the test split for the full probe, the first-frame probe and the delta probe. Shaded: standard deviation over ten draws. The dotted line is chance. Source: results/audit/\allowbreak figs.}
-\label{fig:vid}
+\caption{M1 gain (a) and $\Delta$F1 against the fixed-time alarm (b) against the number of labelled videos per class $k$, for the delta probes and the full SigLIP probe. Shaded: 95\% bootstrap intervals over videos; mean over ten draws. The solid zero line marks the null value of each control.}
+\label{fig:trend}
 \end{figure*}
-
-\begin{figure*}[t]
-\begin{center}
-\includegraphics[width=0.92\textwidth]{figs/fig_ii_onset_auc_vs_k.png}
-\end{center}
-\caption{Within-video onset AUC (E1) against $k$ for the same three probes, on the 38 eligible positives. Shaded: standard deviation over ten draws. The dotted line is chance. Source: results/audit/\allowbreak figs.}
-\label{fig:onset}
-\end{figure*}
-
-\subsection{Timed F1 and contest-window timing}
-Under the standard protocol, the full probes reach a timed F1 of 0.200 (SigLIP) and 0.208 (DINOv2) at $k=200$, against 0.122 for the calibrated zero-shot arm. The contest-window F1 gives 0.481 for SigLIP and 0.478 for DINOv2, against 0.229 for the calibrated zero-shot arm. Under the timed rule, most alarms on positive videos fall before onset minus 2 s and count as false positives, so the timed F1 is low for every arm that alarms on positives. The delta probe roughly doubles the timed F1 of the full probe for each encoder (0.427 against 0.200, and 0.410 against 0.208). Its contest-window F1 is not computed.
 
 \section{Discussion}\label{sec:disc}
-\paragraph{What the audit shows.} On this split, a probe that sees only the first frame reaches 0.788 at $k=5$, the same value as the SigLIP full probe, and 0.876 to 0.892 at $k=200$, against 0.942 for the full probes. A pre-onset probe trained on frames before onset reaches 0.924 to 0.928 on its test subset. The cue survives scene-grouped cross-validation and the scene-disjoint subset. The audit therefore shows that a high video-level AUC on this benchmark does not, by itself, show that the probe responds to the act. We do not know whether contest entries exploited the cue, and the audit does not evaluate them.
-
-\paragraph{Implications for the contest.} The contest uses a private split whose scenes may or may not overlap with the public split. The public data cannot settle this, and the audit does not evaluate contest entries. We suggest that contest reports include a first-frame baseline, within-video onset AUC and timed F1 next to the contest metrics. These values would show whether a method's ranking depends on the scene cue or on the timing of the act.
-
-\paragraph{Implications for method design.} The audit points to three directions that were not tested here: normalising features per site or per scene before training, removing scene-level components from the features, and selecting models with scene-grouped validation. The delta probe is the simplest of these normalisations, and it is the only one we evaluate. Its gain in event tracking and its loss in video-level ranking suggest that a method should be judged on the task it is built for.
+\paragraph{What the audit shows.} A high video-level AUC on this benchmark does not show that a probe responds to the act. A probe that sees only frame 0 is within 0.07 AUC of the full probe at $k=200$. Time alone reaches a timed F1 of 0.388, which exceeds every arm except the two delta probes (0.427 and 0.410). Under the trend controls, only the self-referenced delta probes pass M1, and no arm significantly beats the fixed-time alarm.
 
 \paragraph{Recommendations for benchmark users.} We suggest the following practice.
 \begin{enumerate}
-\item Report an event-sensitive metric next to video AUC, such as within-video onset AUC (E1) or timed F1 with the stated tolerance (E5), and state the tolerance.
-\item Include a first-frame baseline as a sanity check. If a first-frame probe matches a method, the video-level score is not evidence of event detection.
-\item Report a scene-disjoint subset and scene-grouped cross-validation, and state the number of videos in each.
-\item When event timing matters, use self-referenced features such as the delta probe, and report the video-level AUC that comes with them.
+\item Report M1 next to the onset AUC and state the pseudo-onset procedure, so that a time or scene trend cannot be read as event detection.
+\item Report M3, the paired timed-F1 difference from a fixed-time alarm with a threshold selected on training videos, as well as the timed F1 itself.
+\item Include a first-frame baseline. If a first-frame probe matches a method on video AUC, the video-level score is not evidence of event detection.
+\item Report a scene-grouped estimate, a scene-disjoint subset and the number of videos in each, and state the cut used for grouping.
+\item Consider self-referenced features when event timing matters, and report their video AUC alongside their event metrics.
 \item Report zero-shot scores with their orientation. An AUC below 0.5 on training videos is a diagnostic and should not be hidden by a sign flip.
 \end{enumerate}
 
-\begin{table}[t]
-\caption{Reporting checklist. Values are at $k=200$ for the SigLIP full probe and the SigLIP delta probe, copied from Table~\ref{tab:arms}, except the scene-grouped row, which is the E4 estimate over all 500 videos (Section~\ref{sec:method}). Each row answers one question that a benchmark report should address. The first-frame sanity check is item 2 of the recommendations in Section~\ref{sec:disc}.}
-\label{tab:check}
-\begin{center}
-\footnotesize
-\begin{tabular}{p{0.37\columnwidth}|p{0.34\columnwidth}|cc}
-\hline
-Question & Metric & Full & Delta \\
-\hline
-Does the score rank videos? & Video AUC & 0.942 & 0.621 \\
-Does the score use the act, not the scene? & Scene-grouped CV AUC (E4) & 0.902 & 0.557 \\
-Does the peak rise above the video's own baseline? & Baseline-referenced AUC (E2) & 0.496 & 0.668 \\
-Does the score locate the onset? & Within-video onset AUC (E1) & 0.616 & 0.797 \\
-Do alarms fall near the onset? & Timed F1, 2 s tolerance (E5) & 0.200 & 0.427 \\
-\hline
-\end{tabular}
-\end{center}
-\end{table}
+\paragraph{Implications for the contest.} The onset annotations of Mivia-IWDD-500 make these controls possible at no extra labelling cost, and we thank the organisers for releasing them. The contest uses a private split whose scenes may or may not overlap with the public split, and the audit does not evaluate contest entries. We suggest that future contest reports include M1, M3, a first-frame baseline and a fixed-time alarm next to the contest metrics. These values would show whether a ranking depends on the timing of the act or on a scene or time trend.
 
-\paragraph{Trade-off of self-referenced features.} The delta probe gives up video-level ranking to gain event tracking. Its video AUC of 0.62 (SigLIP) is far below the 0.94 of the full probe, and under scene-grouped cross-validation it falls to 0.56. It is therefore not a drop-in replacement for a video-level screening score. A deployment that relies on video-level ranking within a fixed site may still benefit from the scene cue. Whether such a cue transfers to a new site is a question for data from that site and not one that this audit answers.
+\paragraph{Trade-off of self-referenced features.} The delta probe gives up video-level ranking to gain a within-video onset signal. Its video AUC of 0.62 (SigLIP) is far below the 0.94 of the full probe, and under scene-grouped cross-validation it falls to 0.56. It is not a drop-in replacement for a video-level screening score. Its M1 gain is positive for SigLIP at $k\geq 10$, but its timed-F1 gain over the fixed-time alarm is not significant at any $k$.
 
-\paragraph{Limitations.} The study uses one public dataset, a test split of 100 videos with 50 positives, and 38 positives for the onset analysis. The E1 intervals of the SigLIP delta and full probes overlap at $k=200$, and the scene-disjoint subset has 69 videos. The labels are onset-only, and the onset is used as the reference instant in both E5 and E6. Some positives have onset at the first frame, so the 2 s baseline of the delta probe can overlap the act for those videos. The features are frozen image encoders extracted on CPU, and no fine-tuned or large vision-language model was evaluated. The prompts were written by one author and were not ablated. The audit identifies a scene-level cue but not its source, and its statistics describe this split rather than the population of dumping events.
-\RES{R(2+1)D-18 motion features were not available when the audit was run. Add their video AUC, onset AUC, timed F1 and scene-disjoint values at $k=200$ to Table~\ref{tab:arms}, and state whether they improve on the SigLIP delta probe under E1 and E3.}
+\paragraph{Limitations.} The study uses one public dataset, a test split of 100 videos with 50 positives, and 38 positives for the onset analyses. The M1 intervals of the delta probes are wide, and the M1 and M3 values for the other arms are consistent with zero. The scene-disjoint subset has 69 videos. The labels are onset-only, and the onset is the reference instant in OAUC, timed F1 and contest-window F1. Some positives have onset at the first frame, so the 2 s baseline of the delta probe can overlap the act for those videos. The pseudo-onsets for M1 are drawn from training onsets, and two test negatives had no admissible pseudo-onset. Motion features from a video backbone were not evaluated. The features are frozen image encoders extracted on CPU, and no fine-tuned or large vision-language model was evaluated. The prompts were written by one author and were not ablated. The persistence baseline uses a grid whose best value lies at its edge, and for most videos its alarm falls at $P$, so it behaves close to a fixed-time alarm. The audit identifies a site-level cue but not its source, and its statistics describe this split rather than the population of dumping events. Code and per-video outputs will be released.
 
 \section{Conclusion}\label{sec:concl}
-On Mivia-IWDD-500, frozen SigLIP and DINOv2 probes reach a video AUC of 0.94 with 200 labelled videos per class, while a first-frame probe reaches 0.88 to 0.89 with the same budget and 0.91 to 0.94 when only the first frame is scored. The cue survives scene-grouped and scene-disjoint evaluation. Under event-sensitive metrics, the standard probes track the onset weakly. A self-referenced delta probe raises the within-video onset AUC to 0.80 and the timed F1 to 0.43, at the cost of video-level AUC. We recommend reporting event-sensitive metrics next to video AUC, including a first-frame baseline, when a benchmark is used to choose methods for event detection.
+On Mivia-IWDD-500, frozen probes reach a video AUC of 0.94 with 200 labelled videos per class, and a probe that sees only the first frame reaches 0.88 to 0.89 with the same budget. A site-level cue survives grouping of near-duplicate videos. A fixed-time alarm reaches a timed F1 of 0.388, and a time ramp reaches an onset AUC of 1.0, so both raw metrics need controls. Under the trend-robust controls, only self-referenced delta probes pass M1, and none significantly beats the fixed-time alarm. We recommend reporting M1, M3, a first-frame baseline and a fixed-time alarm next to video AUC when a benchmark is used to choose methods for event detection.
 
 \bibliographystyle{ieicetr}
 \bibliography{paperB}
