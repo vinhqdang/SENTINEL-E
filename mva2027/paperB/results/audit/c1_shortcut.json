@@ -1,0 +1,335 @@
+{
+ "definitions": {
+  "first_frame_probe": "logistic (lib.fit_lp, class-balanced, unpenalised bias, L2 on weights) on the frame-0 L2-normalised embedding; one row per video; video score = frame-0 score",
+  "pre_onset_probe": "features = mean of normalised embeddings over pre-onset frames. Positives with onset>=4 s: frames t<onset-2 s. Negatives: frames t<(median train positive onset)-2 s (first frame used if empty). Only positives with onset>=4 s and all negatives used.",
+  "selection": "C in {0.1,1,10,100,1000}; outer 5-fold stratified CV on train (seed 0), inner 4-fold stratified CV (seed 1) for C; train->test uses 5-fold CV on train for C, refit on all train, one test evaluation.",
+  "scene_descriptor": "per-video temporal median of L2-normalised DINOv2-S CLS, re-normalised; average-linkage hierarchical clustering with cosine distance, fcluster distance cut",
+  "purity_overall": "sum over clusters of max(#pos,#neg) / #videos",
+  "pure_ge3": "fraction of clusters with >=3 videos whose members all share one label",
+  "one_nn_agreement": "fraction of videos whose nearest other video (cosine on scene descriptor) has the same label (all 500 videos)",
+  "test_to_train_1nn": "for each test video, label agreement with its nearest TRAIN video"
+ },
+ "median_train_positive_onset_s": 7.0,
+ "probes": {
+  "siglip": {
+   "first_frame": {
+    "n_train": 400,
+    "n_train_pos": 200,
+    "n_test": 100,
+    "n_test_pos": 50,
+    "cv_fold_auc": [
+     0.84125,
+     0.9025,
+     0.889375,
+     0.921875,
+     0.9125
+    ],
+    "cv_auc_mean": 0.8934999999999998,
+    "cv_auc_sd": 0.03159991594134386,
+    "cv_auc_pooled_oof": 0.8938,
+    "cv_chosen_C": [
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0
+    ],
+    "full_train_C": 1000.0,
+    "full_train_cv_auc_by_C": {
+     "0.1": 0.869375,
+     "1.0": 0.8693750000000001,
+     "10.0": 0.8698750000000001,
+     "100.0": 0.8757499999999998,
+     "1000.0": 0.896625
+    },
+    "test_auc": 0.914
+   },
+   "pre_onset": {
+    "n_train": 356,
+    "n_train_pos": 156,
+    "n_test": 88,
+    "n_test_pos": 38,
+    "cv_fold_auc": [
+     0.82109375,
+     0.9040322580645161,
+     0.9112903225806451,
+     0.8919354838709678,
+     0.9491935483870968
+    ],
+    "cv_auc_mean": 0.8955090725806452,
+    "cv_auc_sd": 0.04678174391794271,
+    "cv_auc_pooled_oof": 0.8896153846153846,
+    "cv_chosen_C": [
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0
+    ],
+    "full_train_C": 1000.0,
+    "full_train_cv_auc_by_C": {
+     "0.1": 0.8612600806451614,
+     "1.0": 0.8612550403225807,
+     "10.0": 0.862217741935484,
+     "100.0": 0.8678175403225806,
+     "1000.0": 0.8936340725806453
+    },
+    "test_auc": 0.9236842105263158
+   }
+  },
+  "dino": {
+   "first_frame": {
+    "n_train": 400,
+    "n_train_pos": 200,
+    "n_test": 100,
+    "n_test_pos": 50,
+    "cv_fold_auc": [
+     0.82375,
+     0.95,
+     0.9075,
+     0.896875,
+     0.92875
+    ],
+    "cv_auc_mean": 0.901375,
+    "cv_auc_sd": 0.04795098408792044,
+    "cv_auc_pooled_oof": 0.904775,
+    "cv_chosen_C": [
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0
+    ],
+    "full_train_C": 1000.0,
+    "full_train_cv_auc_by_C": {
+     "0.1": 0.8675,
+     "1.0": 0.8677499999999998,
+     "10.0": 0.872875,
+     "100.0": 0.890625,
+     "1000.0": 0.9126249999999999
+    },
+    "test_auc": 0.9384
+   },
+   "pre_onset": {
+    "n_train": 356,
+    "n_train_pos": 156,
+    "n_test": 88,
+    "n_test_pos": 38,
+    "cv_fold_auc": [
+     0.878125,
+     0.9282258064516129,
+     0.9298387096774193,
+     0.9241935483870968,
+     0.9233870967741935
+    ],
+    "cv_auc_mean": 0.9167540322580645,
+    "cv_auc_sd": 0.021762102751228925,
+    "cv_auc_pooled_oof": 0.9142628205128205,
+    "cv_chosen_C": [
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0,
+     1000.0
+    ],
+    "full_train_C": 1000.0,
+    "full_train_cv_auc_by_C": {
+     "0.1": 0.8690725806451614,
+     "1.0": 0.8701915322580644,
+     "10.0": 0.8762147177419355,
+     "100.0": 0.8933719758064516,
+     "1000.0": 0.9172127016129034
+    },
+    "test_auc": 0.9278947368421052
+   }
+  }
+ },
+ "scenes": {
+  "one_nn_agreement_all500": 0.828,
+  "test_to_train_1nn_agreement": 0.83,
+  "test_max_sim_to_train": {
+   "median": 0.7934426569809541,
+   "frac_gt_0.9": 0.31,
+   "frac_gt_0.95": 0.26,
+   "n_disjoint_le_0.9": 69,
+   "n_disjoint_le_0.9_pos": 40,
+   "n_disjoint_le_0.9_neg": 29
+  },
+  "clusters_by_cut": {
+   "0.05": {
+    "n_clusters": 399,
+    "n_singletons": 348,
+    "n_clusters_ge3": 24,
+    "largest_cluster": 7,
+    "purity_overall": 0.976,
+    "n_pure_clusters": 388,
+    "n_mixed_clusters": 11,
+    "pure_ge3": 21,
+    "pure_ge3_frac": 0.875,
+    "videos_in_pure_ge3": 88,
+    "test_videos_with_train_scene_cluster": 0.26
+   },
+   "0.1": {
+    "n_clusters": 372,
+    "n_singletons": 305,
+    "n_clusters_ge3": 25,
+    "largest_cluster": 11,
+    "purity_overall": 0.97,
+    "n_pure_clusters": 358,
+    "n_mixed_clusters": 14,
+    "pure_ge3": 21,
+    "pure_ge3_frac": 0.84,
+    "videos_in_pure_ge3": 98,
+    "test_videos_with_train_scene_cluster": 0.3
+   },
+   "0.15": {
+    "n_clusters": 338,
+    "n_singletons": 259,
+    "n_clusters_ge3": 30,
+    "largest_cluster": 14,
+    "purity_overall": 0.97,
+    "n_pure_clusters": 325,
+    "n_mixed_clusters": 13,
+    "pure_ge3": 25,
+    "pure_ge3_frac": 0.8333333333333334,
+    "videos_in_pure_ge3": 109,
+    "test_videos_with_train_scene_cluster": 0.41
+   }
+  }
+ },
+ "zero_shot_prompts_train": [
+  {
+   "idx": 0,
+   "prompt": "a person dumping garbage on the street",
+   "kind": "positive",
+   "text_norm": 1.0,
+   "auc_max_over_frames": 0.32085,
+   "auc_mean_over_frames": 0.3545
+  },
+  {
+   "idx": 1,
+   "prompt": "someone throwing a bag of trash on the ground",
+   "kind": "positive",
+   "text_norm": 0.9999999403953552,
+   "auc_max_over_frames": 0.30355,
+   "auc_mean_over_frames": 0.3364
+  },
+  {
+   "idx": 2,
+   "prompt": "a person illegally dumping waste in a public place",
+   "kind": "positive",
+   "text_norm": 0.9999998807907104,
+   "auc_max_over_frames": 0.273325,
+   "auc_mean_over_frames": 0.309425
+  },
+  {
+   "idx": 3,
+   "prompt": "a man leaving household rubbish next to a road",
+   "kind": "positive",
+   "text_norm": 1.0,
+   "auc_max_over_frames": 0.393625,
+   "auc_mean_over_frames": 0.43055
+  },
+  {
+   "idx": 4,
+   "prompt": "a person unloading furniture on the side of the street",
+   "kind": "positive",
+   "text_norm": 0.9999998211860657,
+   "auc_max_over_frames": 0.301675,
+   "auc_mean_over_frames": 0.337725
+  },
+  {
+   "idx": 5,
+   "prompt": "someone dumping old furniture and boxes on the pavement",
+   "kind": "positive",
+   "text_norm": 0.9999999403953552,
+   "auc_max_over_frames": 0.3647,
+   "auc_mean_over_frames": 0.41315
+  },
+  {
+   "idx": 6,
+   "prompt": "a car stopping and a person throwing rubbish onto the roadside",
+   "kind": "positive",
+   "text_norm": 1.0,
+   "auc_max_over_frames": 0.37745,
+   "auc_mean_over_frames": 0.42375
+  },
+  {
+   "idx": 7,
+   "prompt": "a person discarding a sack of waste beside a container",
+   "kind": "positive",
+   "text_norm": 1.0,
+   "auc_max_over_frames": 0.2511,
+   "auc_mean_over_frames": 0.267325
+  },
+  {
+   "idx": 8,
+   "prompt": "a normal street scene",
+   "kind": "negative",
+   "text_norm": 1.0000001192092896,
+   "auc_max_over_frames": 0.375875,
+   "auc_mean_over_frames": 0.41335
+  },
+  {
+   "idx": 9,
+   "prompt": "people walking on a street",
+   "kind": "negative",
+   "text_norm": 1.0,
+   "auc_max_over_frames": 0.394575,
+   "auc_mean_over_frames": 0.432425
+  },
+  {
+   "idx": 10,
+   "prompt": "a parked car on a street",
+   "kind": "negative",
+   "text_norm": 1.0,
+   "auc_max_over_frames": 0.425025,
+   "auc_mean_over_frames": 0.43925
+  },
+  {
+   "idx": 11,
+   "prompt": "a person carrying a bag",
+   "kind": "negative",
+   "text_norm": 0.9999998807907104,
+   "auc_max_over_frames": 0.503225,
+   "auc_mean_over_frames": 0.593275
+  },
+  {
+   "idx": 12,
+   "prompt": "an empty pavement",
+   "kind": "negative",
+   "text_norm": 0.9999999403953552,
+   "auc_max_over_frames": 0.571925,
+   "auc_mean_over_frames": 0.627575
+  },
+  {
+   "idx": 13,
+   "prompt": "a person standing on a sidewalk",
+   "kind": "negative",
+   "text_norm": 1.0,
+   "auc_max_over_frames": 0.4039,
+   "auc_mean_over_frames": 0.44495
+  },
+  {
+   "idx": 14,
+   "prompt": "cars driving on a road",
+   "kind": "negative",
+   "text_norm": 1.0,
+   "auc_max_over_frames": 0.48555,
+   "auc_mean_over_frames": 0.5341
+  },
+  {
+   "idx": 15,
+   "prompt": "a clean street with no litter",
+   "kind": "negative",
+   "text_norm": 0.9999999403953552,
+   "auc_max_over_frames": 0.431775,
+   "auc_mean_over_frames": 0.47405
+  }
+ ],
+ "zero_shot_prompts_train_summary": {
+  "n_prompts": 16,
+  "n_below_0_5_max": 14,
+  "n_below_0_5_mean": 13
+ }
+}
