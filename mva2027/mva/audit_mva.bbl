@@ -35,6 +35,20 @@ Maxime Oquab, Timoth{\'e}e Darcet, Th{\'e}o Moutakanni, Huy~V. Vo, Marc
 \newblock {DINOv2}: Learning robust visual features without supervision.
 \newblock {\em Transactions on Machine Learning Research}, 2024.
 
+\bibitem{tran2018closer}
+Du~Tran, Heng Wang, Lorenzo Torresani, Jamie Ray, Yann LeCun, and Manohar
+  Paluri.
+\newblock A closer look at spatiotemporal convolutions for action recognition.
+\newblock In {\em Proc. IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, pages 6450--6459, 2018.
+
+\bibitem{kay2017kinetics}
+Will Kay, Joao Carreira, Karen Simonyan, Brian Zhang, Chloe Hillier, Sudheendra
+  Vijayanarasimhan, Fabio Viola, Tim Green, Trevor Back, Paul Natsev, Mustafa
+  Suleyman, and Andrew Zisserman.
+\newblock The kinetics human action video dataset.
+\newblock {\em arXiv preprint arXiv:1705.06950}, 2017.
+
 \bibitem{silvarodriguez2024clap}
 Julio Silva-Rodr{\'\i}guez, Sina Hajimiri, Ismail Ben~Ayed, and Jose Dolz.
 \newblock A closer look at the few-shot adaptation of large vision-language
