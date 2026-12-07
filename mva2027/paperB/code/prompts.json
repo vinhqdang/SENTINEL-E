@@ -1,0 +1,23 @@
+{
+  "description": "Frozen SigLIP text prompt ensemble for Paper B zero-shot arm. Written before any test score was computed. Positive prompts describe an illegal dumping act or the resulting deposited waste; negative prompts describe normal street activity, including hard negatives (bags, carrying, parked vehicles).",
+  "positive": [
+    "a person dumping garbage on the street",
+    "someone throwing a bag of trash on the ground",
+    "a person illegally dumping waste in a public place",
+    "a man leaving household rubbish next to a road",
+    "a person unloading furniture on the side of the street",
+    "someone dumping old furniture and boxes on the pavement",
+    "a car stopping and a person throwing rubbish onto the roadside",
+    "a person discarding a sack of waste beside a container"
+  ],
+  "negative": [
+    "a normal street scene",
+    "people walking on a street",
+    "a parked car on a street",
+    "a person carrying a bag",
+    "an empty pavement",
+    "a person standing on a sidewalk",
+    "cars driving on a road",
+    "a clean street with no litter"
+  ]
+}
