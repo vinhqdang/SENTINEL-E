@@ -1,0 +1,701 @@
+{
+ "protocol": {
+  "tolerance_s": 2.0,
+  "min_onset_s": 4.0,
+  "n_boot": 2000,
+  "seed": 0,
+  "n_test": 100,
+  "n_test_pos": 50,
+  "n_test_neg": 50,
+  "n_onset_eligible": 38,
+  "n_pseudo": 20,
+  "pseudo_pool_train_pos_onset_ge4": 156,
+  "fixed_grid_step_s": 0.5,
+  "random_grid": [
+   0.0,
+   1.0,
+   0.01
+  ],
+  "source": "frozen configs (chosen_config.json); thresholds and t0 chosen on the 400 training videos",
+  "negatives_without_admissible_pseudo_onset": 2
+ },
+ "rows": [
+  {
+   "name": "Fixed-time alarm (N0 i)",
+   "group": "null",
+   "n_draws": 1,
+   "timed": {
+    "f1": 0.38848920863309355,
+    "precision": 0.30337078651685395,
+    "recall": 0.54,
+    "contest_f1": 0.4748201438848921
+   },
+   "theta": 7.0,
+   "train_f1": 0.3828264758497317,
+   "M1": null,
+   "M2": null,
+   "M3_vs_fixed": {
+    "f1": 0.38848920863309355,
+    "f1_ref": 0.38848920863309355,
+    "diff": 0.0,
+    "diff_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_null": "reference"
+   }
+  },
+  {
+   "name": "Time ramp s(t)=t (N0 ii)",
+   "group": "null",
+   "n_draws": 1,
+   "timed": {
+    "f1": 0.38848920863309355,
+    "precision": 0.30337078651685395,
+    "recall": 0.54,
+    "contest_f1": 0.4748201438848921
+   },
+   "f1_per_draw": [
+    0.38848920863309355
+   ],
+   "M1": {
+    "n_pos": 38,
+    "n_neg": 48,
+    "oauc_pos": 1.0,
+    "oauc_pos_ci": [
+     1.0,
+     1.0
+    ],
+    "oauc_neg": 1.0,
+    "oauc_neg_ci": [
+     1.0,
+     1.0
+    ],
+    "delta": 0.0,
+    "delta_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_null": "not separated from 0"
+   },
+   "M2": {
+    "auc": 0.5029986190796175,
+    "ci": [
+     0.4996667200744658,
+     0.506065503216608
+    ],
+    "vs_null": "not separated from 0.5",
+    "vs_ramp_point": 0.5029986190796175,
+    "vs_ramp": "not separated from ramp point 0.503"
+   },
+   "M3_vs_fixed": {
+    "f1": 0.38848920863309355,
+    "f1_ref": 0.38848920863309355,
+    "diff": 0.0,
+    "diff_ci": [
+     0.0,
+     0.0
+    ],
+    "vs_null": "not separated from 0"
+   },
+   "theta": 7.0,
+   "train_f1": 0.3828264758497317
+  },
+  {
+   "name": "Random score U(0,1) (N0 iii)",
+   "group": "null",
+   "n_draws": 1,
+   "timed": {
+    "f1": 0.3302752293577982,
+    "precision": 0.3050847457627119,
+    "recall": 0.36,
+    "contest_f1": 0.3853211009174312
+   },
+   "f1_per_draw": [
+    0.3302752293577982
+   ],
+   "M1": {
+    "n_pos": 38,
+    "n_neg": 48,
+    "oauc_pos": 0.5032038417276644,
+    "oauc_pos_ci": [
+     0.45407687770756827,
+     0.5583111261841008
+    ],
+    "oauc_neg": 0.4835008883876222,
+    "oauc_neg_ci": [
+     0.4503868402053614,
+     0.520815941063138
+    ],
+    "delta": 0.01970295334004224,
+    "delta_ci": [
+     -0.04338511439916936,
+     0.08429559868813023
+    ],
+    "vs_null": "not separated from 0"
+   },
+   "M2": {
+    "auc": 0.4973381334096865,
+    "ci": [
+     0.47751023621124844,
+     0.5205120641183063
+    ],
+    "vs_null": "not separated from 0.5",
+    "vs_ramp_point": 0.5029986190796175,
+    "vs_ramp": "not separated from ramp point 0.503"
+   },
+   "M3_vs_fixed": {
+    "f1": 0.3302752293577982,
+    "f1_ref": 0.38848920863309355,
+    "diff": -0.05821397927529537,
+    "diff_ci": [
+     -0.18808325686912628,
+     0.06670913434194038
+    ],
+    "vs_null": "not separated from 0"
+   },
+   "theta": 0.97,
+   "train_f1": 0.3148936170212766
+  },
+  {
+   "name": "DINOv2 patch persistence",
+   "group": "persist",
+   "n_draws": 1,
+   "timed": {
+    "f1": 0.352112676056338,
+    "precision": 0.2717391304347826,
+    "recall": 0.5,
+    "contest_f1": 0.4647887323943662
+   },
+   "f1_per_draw": [
+    0.352112676056338
+   ],
+   "M1": {
+    "n_pos": 38,
+    "n_neg": 48,
+    "oauc_pos": 0.9015590152499573,
+    "oauc_pos_ci": [
+     0.8469190201845572,
+     0.9475458854141177
+    ],
+    "oauc_neg": 0.8956964481483277,
+    "oauc_neg_ci": [
+     0.8627465956423066,
+     0.9237456620966874
+    ],
+    "delta": 0.005862567101629579,
+    "delta_ci": [
+     -0.05446948344672851,
+     0.06193497011499733
+    ],
+    "vs_null": "not separated from 0"
+   },
+   "M2": {
+    "auc": 0.38027172623936983,
+    "ci": [
+     0.26985338591994756,
+     0.5108976582226807
+    ],
+    "vs_null": "not separated from 0.5",
+    "vs_ramp_point": 0.5029986190796175,
+    "vs_ramp": "not separated from ramp point 0.503"
+   },
+   "M3_vs_fixed": {
+    "f1": 0.352112676056338,
+    "f1_ref": 0.38848920863309355,
+    "diff": -0.03637653257675555,
+    "diff_ci": [
+     -0.09173017836392955,
+     0.009735008168872227
+    ],
+    "vs_null": "not separated from 0"
+   },
+   "key": "dino_persist",
+   "rep": "dino",
+   "config": {
+    "rep": "dino",
+    "tau": 0.05,
+    "alpha": 0.02,
+    "P": 6.0,
+    "L": 12
+   },
+   "a": 2,
+   "alarm_profile": {
+    "share_alarm_at_period": 0.71,
+    "share_no_alarm": 0.08,
+    "median_alarm_s": 6.0
+   }
+  },
+  {
+   "name": "Pixel MOG2 persistence",
+   "group": "persist",
+   "n_draws": 1,
+   "timed": {
+    "f1": 0.3787878787878788,
+    "precision": 0.3048780487804878,
+    "recall": 0.5,
+    "contest_f1": 0.48484848484848486
+   },
+   "f1_per_draw": [
+    0.3787878787878788
+   ],
+   "M1": {
+    "n_pos": 38,
+    "n_neg": 48,
+    "oauc_pos": 0.8625382354656844,
+    "oauc_pos_ci": [
+     0.8010319037058873,
+     0.9161400920326834
+    ],
+    "oauc_neg": 0.8850779061682464,
+    "oauc_neg_ci": [
+     0.8504608028337514,
+     0.9142704796527635
+    ],
+    "delta": -0.02253967070256202,
+    "delta_ci": [
+     -0.09130142040836946,
+     0.04019228442871611
+    ],
+    "vs_null": "not separated from 0"
+   },
+   "M2": {
+    "auc": 0.40244404864044536,
+    "ci": [
+     0.29404854205637004,
+     0.5313191231801562
+    ],
+    "vs_null": "not separated from 0.5",
+    "vs_ramp_point": 0.5029986190796175,
+    "vs_ramp": "not separated from ramp point 0.503"
+   },
+   "M3_vs_fixed": {
+    "f1": 0.3787878787878788,
+    "f1_ref": 0.38848920863309355,
+    "diff": -0.009701329845214768,
+    "diff_ci": [
+     -0.09016575106977905,
+     0.06492517334327007
+    ],
+    "vs_null": "not separated from 0"
+   },
+   "key": "pixel_persist",
+   "rep": "pix",
+   "config": {
+    "rep": "pix",
+    "long": "L1",
+    "mode": "only",
+    "tau": 0.3,
+    "P": 6.0,
+    "L": 12
+   },
+   "a": 20,
+   "alarm_profile": {
+    "share_alarm_at_period": 0.49,
+    "share_no_alarm": 0.18,
+    "median_alarm_s": 6.0
+   }
+  },
+  {
+   "name": "CLS persistence",
+   "group": "persist",
+   "n_draws": 1,
+   "timed": {
+    "f1": 0.3418803418803419,
+    "precision": 0.29850746268656714,
+    "recall": 0.4,
+    "contest_f1": 0.37606837606837606
+   },
+   "f1_per_draw": [
+    0.3418803418803419
+   ],
+   "M1": {
+    "n_pos": 38,
+    "n_neg": 48,
+    "oauc_pos": 0.8889372799298707,
+    "oauc_pos_ci": [
+     0.8301907799188301,
+     0.938816894445843
+    ],
+    "oauc_neg": 0.8930939571020401,
+    "oauc_neg_ci": [
+     0.8588648394704517,
+     0.9224000517257698
+    ],
+    "delta": -0.004156677172169387,
+    "delta_ci": [
+     -0.07050889145817009,
+     0.05588184876632518
+    ],
+    "vs_null": "not separated from 0"
+   },
+   "M2": {
+    "auc": 0.4239536353260059,
+    "ci": [
+     0.3066813595033242,
+     0.5602027968079348
+    ],
+    "vs_null": "not separated from 0.5",
+    "vs_ramp_point": 0.5029986190796175,
+    "vs_ramp": "not separated from ramp point 0.503"
+   },
+   "M3_vs_fixed": {
+    "f1": 0.3418803418803419,
+    "f1_ref": 0.38848920863309355,
+    "diff": -0.046608866752751665,
+    "diff_ci": [
+     -0.1561710499531816,
+     0.05630773361976369
+    ],
+    "vs_null": "not separated from 0"
+   },
+   "key": "cls_persist",
+   "rep": "cls",
+   "config": {
+    "rep": "cls",
+    "tau": 0.03,
+    "alpha": 0.02,
+    "P": 6.0,
+    "L": 12
+   },
+   "a": 1,
+   "alarm_profile": {
+    "share_alarm_at_period": 0.29,
+    "share_no_alarm": 0.33,
+    "median_alarm_s": 6.0060060060060065
+   }
+  },
+  {
+   "name": "DINOv2, no persistence",
+   "group": "nopersist",
+   "n_draws": 1,
+   "timed": {
+    "f1": 0.2158273381294964,
+    "precision": 0.16853932584269662,
+    "recall": 0.3,
+    "contest_f1": 0.38848920863309355
+   },
+   "f1_per_draw": [
+    0.2158273381294964
+   ],
+   "M1": {
+    "n_pos": 38,
+    "n_neg": 48,
+    "oauc_pos": 0.6661008550582381,
+    "oauc_pos_ci": [
+     0.5950305008986256,
+     0.7390688303307624
+    ],
+    "oauc_neg": 0.6563978979774353,
+    "oauc_neg_ci": [
+     0.5856671650503267,
+     0.7212989761524276
+    ],
+    "delta": 0.009702957080802821,
+    "delta_ci": [
+     -0.087839658582518,
+     0.11125380256504208
+    ],
+    "vs_null": "not separated from 0"
+   },
+   "M2": {
+    "auc": 0.33708181413152877,
+    "ci": [
+     0.2232704428058378,
+     0.4659787022196957
+    ],
+    "vs_null": "below null (CI excludes 0.5)",
+    "vs_ramp_point": 0.5029986190796175,
+    "vs_ramp": "below ramp (CI upper bound < ramp point 0.503)"
+   },
+   "M3_vs_fixed": {
+    "f1": 0.2158273381294964,
+    "f1_ref": 0.38848920863309355,
+    "diff": -0.17266187050359716,
+    "diff_ci": [
+     -0.2987504534187776,
+     -0.04569786695647126
+    ],
+    "vs_null": "below null (CI excludes 0)"
+   },
+   "key": "dino_no_persistence",
+   "rep": "dino",
+   "config": {
+    "rep": "dino",
+    "tau": 0.35,
+    "alpha": 0.1,
+    "P": 0.5,
+    "L": 1
+   },
+   "a": 8,
+   "alarm_profile": {
+    "share_alarm_at_period": 0.16,
+    "share_no_alarm": 0.11,
+    "median_alarm_s": 1.001001001001001
+   }
+  },
+  {
+   "name": "Pixel, no persistence",
+   "group": "nopersist",
+   "n_draws": 1,
+   "timed": {
+    "f1": 0.26229508196721313,
+    "precision": 0.2222222222222222,
+    "recall": 0.32,
+    "contest_f1": 0.39344262295081966
+   },
+   "f1_per_draw": [
+    0.26229508196721313
+   ],
+   "M1": {
+    "n_pos": 38,
+    "n_neg": 48,
+    "oauc_pos": 0.7899051644607589,
+    "oauc_pos_ci": [
+     0.7128871971411943,
+     0.8610394824610209
+    ],
+    "oauc_neg": 0.8155314992637841,
+    "oauc_neg_ci": [
+     0.7693370312022068,
+     0.859580705044472
+    ],
+    "delta": -0.02562633480302523,
+    "delta_ci": [
+     -0.1184736132845463,
+     0.0600876240102973
+    ],
+    "vs_null": "not separated from 0"
+   },
+   "M2": {
+    "auc": 0.40747602220919926,
+    "ci": [
+     0.29069595043458657,
+     0.5437351058558891
+    ],
+    "vs_null": "not separated from 0.5",
+    "vs_ramp_point": 0.5029986190796175,
+    "vs_ramp": "not separated from ramp point 0.503"
+   },
+   "M3_vs_fixed": {
+    "f1": 0.26229508196721313,
+    "f1_ref": 0.38848920863309355,
+    "diff": -0.12619412666588042,
+    "diff_ci": [
+     -0.2503965492067449,
+     -0.006638619197300829
+    ],
+    "vs_null": "below null (CI excludes 0)"
+   },
+   "key": "pixel_no_persistence",
+   "rep": "pix",
+   "config": {
+    "rep": "pix",
+    "long": "L1",
+    "mode": "nS",
+    "tau": 0.6,
+    "P": 0.5,
+    "L": 1
+   },
+   "a": 80,
+   "alarm_profile": {
+    "share_alarm_at_period": 0.0,
+    "share_no_alarm": 0.28,
+    "median_alarm_s": 1.9976245765951526
+   }
+  },
+  {
+   "name": "CLS, no persistence",
+   "group": "nopersist",
+   "n_draws": 1,
+   "timed": {
+    "f1": 0.23214285714285715,
+    "precision": 0.20967741935483872,
+    "recall": 0.26,
+    "contest_f1": 0.3392857142857143
+   },
+   "f1_per_draw": [
+    0.23214285714285715
+   ],
+   "M1": {
+    "n_pos": 38,
+    "n_neg": 48,
+    "oauc_pos": 0.6401901555087061,
+    "oauc_pos_ci": [
+     0.5612680865148229,
+     0.7174679450649847
+    ],
+    "oauc_neg": 0.6672349835103487,
+    "oauc_neg_ci": [
+     0.5917039287861222,
+     0.7404001863485492
+    ],
+    "delta": -0.02704482800164265,
+    "delta_ci": [
+     -0.1353118646198771,
+     0.08366181539949455
+    ],
+    "vs_null": "not separated from 0"
+   },
+   "M2": {
+    "auc": 0.4259972801862213,
+    "ci": [
+     0.30856464658945365,
+     0.5611433756680879
+    ],
+    "vs_null": "not separated from 0.5",
+    "vs_ramp_point": 0.5029986190796175,
+    "vs_ramp": "not separated from ramp point 0.503"
+   },
+   "M3_vs_fixed": {
+    "f1": 0.23214285714285715,
+    "f1_ref": 0.38848920863309355,
+    "diff": -0.1563463514902364,
+    "diff_ci": [
+     -0.3144711928660192,
+     7.906388361754322e-06
+    ],
+    "vs_null": "not separated from 0"
+   },
+   "key": "cls_no_persistence",
+   "rep": "cls",
+   "config": {
+    "rep": "cls",
+    "tau": 0.08,
+    "alpha": 0.02,
+    "P": 0.5,
+    "L": 1
+   },
+   "a": 1,
+   "alarm_profile": {
+    "share_alarm_at_period": 0.05,
+    "share_no_alarm": 0.38,
+    "median_alarm_s": 1.9993814844373503
+   }
+  }
+ ],
+ "persistence_vs_no_persistence_M3": [
+  {
+   "rep": "DINOv2",
+   "persist": "dino_persist",
+   "no_persist": "dino_no_persistence",
+   "f1": 0.352112676056338,
+   "f1_ref": 0.2158273381294964,
+   "diff": 0.1362853379268416,
+   "diff_ci": [
+    0.012181259379050872,
+    0.25532553556439547
+   ],
+   "vs_null": "above null (CI excludes 0)"
+  },
+  {
+   "rep": "Pixel",
+   "persist": "pixel_persist",
+   "no_persist": "pixel_no_persistence",
+   "f1": 0.3787878787878788,
+   "f1_ref": 0.26229508196721313,
+   "diff": 0.11649279682066566,
+   "diff_ci": [
+    0.003417961055555077,
+    0.23138230727321402
+   ],
+   "vs_null": "above null (CI excludes 0)"
+  },
+  {
+   "rep": "CLS",
+   "persist": "cls_persist",
+   "no_persist": "cls_no_persistence",
+   "f1": 0.3418803418803419,
+   "f1_ref": 0.23214285714285715,
+   "diff": 0.10973748473748474,
+   "diff_ci": [
+    -0.032087787960676115,
+    0.25649539476702754
+   ],
+   "vs_null": "not separated from 0"
+  }
+ ],
+ "hyperparameter_differences": {
+  "dino": {
+   "persist_cfg_index": 4,
+   "no_persist_cfg_index": 35,
+   "differs": {
+    "L": {
+     "persist": 12,
+     "no_persist": 1
+    },
+    "P": {
+     "persist": 6.0,
+     "no_persist": 0.5
+    },
+    "alpha": {
+     "persist": 0.02,
+     "no_persist": 0.1
+    },
+    "tau": {
+     "persist": 0.05,
+     "no_persist": 0.35
+    },
+    "a (alarm threshold)": {
+     "persist": 2,
+     "no_persist": 8
+    }
+   },
+   "same": [
+    "rep"
+   ]
+  },
+  "pix": {
+   "persist_cfg_index": 4,
+   "no_persist_cfg_index": 15,
+   "differs": {
+    "L": {
+     "persist": 12,
+     "no_persist": 1
+    },
+    "P": {
+     "persist": 6.0,
+     "no_persist": 0.5
+    },
+    "mode": {
+     "persist": "only",
+     "no_persist": "nS"
+    },
+    "tau": {
+     "persist": 0.3,
+     "no_persist": 0.6
+    },
+    "a (alarm threshold)": {
+     "persist": 20,
+     "no_persist": 80
+    }
+   },
+   "same": [
+    "rep",
+    "long"
+   ]
+  },
+  "cls": {
+   "persist_cfg_index": 14,
+   "no_persist_cfg_index": 20,
+   "differs": {
+    "L": {
+     "persist": 12,
+     "no_persist": 1
+    },
+    "P": {
+     "persist": 6.0,
+     "no_persist": 0.5
+    },
+    "tau": {
+     "persist": 0.03,
+     "no_persist": 0.08
+    }
+   },
+   "same": [
+    "rep",
+    "alpha"
+   ]
+  }
+ }
+}
