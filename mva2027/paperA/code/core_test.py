@@ -16,7 +16,7 @@ import torch  # noqa: E402
 import core_lib as C  # noqa: E402
 import null_controls as NC  # noqa: E402
 
-torch.set_num_threads(3)
+torch.set_num_threads(2)
 MODEL_DIR = "/home/user/mva_cache/paperA/core"
 
 

@@ -9,3 +9,50 @@
 [ 2048.7 s] fold 3: fixed-time t0=7.0 train F1=0.381
 [ 2574.6 s] fold 3: done 184 arm-configs in 526 s
 [ 2574.9 s] fold 4: fixed-time t0=7.0 train F1=0.390
+[   62.8 s] loaded 500 videos; train 400; folds [80, 80, 80, 80, 80]; fit specs 68; config evaluations 184
+[   63.1 s] fold 0: fixed-time t0=6.0 train F1=0.402
+[  529.4 s] fold 0: done in 467 s
+[  529.8 s] fold 1: fixed-time t0=8.0 train F1=0.375
+[ 1020.5 s] fold 1: done in 491 s
+[ 1021.1 s] fold 2: fixed-time t0=8.0 train F1=0.374
+[ 1491.5 s] fold 2: done in 471 s
+[ 1492.0 s] fold 3: fixed-time t0=7.0 train F1=0.381
+[ 2016.2 s] fold 3: done in 524 s
+[ 2016.6 s] fold 4: fixed-time t0=7.0 train F1=0.390
+[ 2473.9 s] fold 4: done in 458 s
+[ 2474.2 s] merged 5 folds
+[ 2474.2 s] fixed-time OOF: pooled timed F1 0.369; fold mean 0.369
+[    1.8 s] loaded 500 videos; train 400; folds [80, 80, 80, 80, 80]; fit specs 68; config evaluations 184
+[    1.9 s] fold 0: loaded from /home/user/mva_cache/paperA/core/cv_fold0.pkl
+[    1.9 s] fold 1: loaded from /home/user/mva_cache/paperA/core/cv_fold1.pkl
+[    1.9 s] fold 2: loaded from /home/user/mva_cache/paperA/core/cv_fold2.pkl
+[    1.9 s] fold 3: loaded from /home/user/mva_cache/paperA/core/cv_fold3.pkl
+[    1.9 s] fold 4: loaded from /home/user/mva_cache/paperA/core/cv_fold4.pkl
+[    1.9 s] merged 5 folds
+[    1.9 s] fixed-time OOF: pooled timed F1 0.369; fold mean 0.369
+[    1.9 s] M1 excludes 3 positives with no post-onset frame: ['vid0139', 'vid0185', 'vid0481']
+[   63.3 s] arm core: selected scorer=mlp L2=0.01 T_ref=2.0 m=2 n=3 L=3; sel F1 0.394; M1 0.075 [0.029653489801590438, 0.12044451939809356]
+[   63.3 s] arm abl_no_within_negatives: selected scorer=mlp L2=0.01 T_ref=2.0 m=1 n=3 L=3; sel F1 0.406; M1 0.084 [0.035941982843365375, 0.13502113491366624]
+[   63.3 s] arm abl_raw_patches: selected scorer=lin L2=0.01 T_ref=None m=2 n=3 L=3; sel F1 0.237; M1 -0.007 [-0.07183726526811061, 0.05902365560601903]
+[   63.3 s] arm abl_global_mean: selected scorer=mlp L2=0.001 T_ref=2.0 m=None n=3 L=3; sel F1 0.373; M1 0.196 [0.13022428564066796, 0.26349790410375507]
+[   63.3 s] arm abl_no_persistence: selected scorer=mlp L2=0.01 T_ref=2.0 m=1 n=1 L=1; sel F1 0.369; M1 0.092 [0.04777702333134671, 0.13354335449018756]
+[    2.3 s] loaded 500 videos; train 400; folds [80, 80, 80, 80, 80]; fit specs 68; config evaluations 184
+[    2.4 s] fold 0: loaded from /home/user/mva_cache/paperA/core/cv_fold0.pkl
+[    2.4 s] fold 1: loaded from /home/user/mva_cache/paperA/core/cv_fold1.pkl
+[    2.4 s] fold 2: loaded from /home/user/mva_cache/paperA/core/cv_fold2.pkl
+[    2.5 s] fold 3: loaded from /home/user/mva_cache/paperA/core/cv_fold3.pkl
+[    2.5 s] fold 4: loaded from /home/user/mva_cache/paperA/core/cv_fold4.pkl
+[    2.5 s] merged 5 folds
+[    2.5 s] fixed-time OOF: pooled timed F1 0.369; fold mean 0.369
+[    2.5 s] M1 excludes 3 positives with no post-onset frame: ['vid0139', 'vid0185', 'vid0481']
+[   63.4 s] arm core: selected scorer=mlp L2=0.01 T_ref=2.0 m=2 n=3 L=3; sel F1 0.394; M1 0.075 [0.029653489801590438, 0.12044451939809356]
+[   63.4 s] arm abl_no_within_negatives: selected scorer=mlp L2=0.01 T_ref=2.0 m=1 n=3 L=3; sel F1 0.406; M1 0.084 [0.035941982843365375, 0.13502113491366624]
+[   63.4 s] arm abl_raw_patches: selected scorer=lin L2=0.01 T_ref=None m=2 n=3 L=3; sel F1 0.237; M1 -0.007 [-0.07183726526811061, 0.05902365560601903]
+[   63.4 s] arm abl_global_mean: selected scorer=mlp L2=0.001 T_ref=2.0 m=None n=3 L=3; sel F1 0.373; M1 0.196 [0.13022428564066796, 0.26349790410375507]
+[   63.4 s] arm abl_no_persistence: selected scorer=mlp L2=0.01 T_ref=2.0 m=1 n=1 L=1; sel F1 0.369; M1 0.092 [0.04777702333134671, 0.13354335449018756]
+[   65.1 s] OOF eval core: timed F1 0.400, M1 delta 0.075 [0.029653489801590438, 0.12044451939809356], M3 vs fixed 0.031 [-0.03582345103098818, 0.09730461387008633]
+[   67.4 s] OOF eval abl_no_within_negatives: timed F1 0.412, M1 delta 0.084 [0.035941982843365375, 0.13502113491366624], M3 vs fixed 0.043 [-0.033385199018811484, 0.11274579557836288]
+[   68.8 s] OOF eval abl_raw_patches: timed F1 0.231, M1 delta -0.007 [-0.07183726526811061, 0.05902365560601903], M3 vs fixed -0.138 [-0.2116897038280197, -0.060212184558493344]
+[   70.8 s] OOF eval abl_global_mean: timed F1 0.377, M1 delta 0.196 [0.13022428564066796, 0.26349790410375507], M3 vs fixed 0.008 [-0.0692897226778446, 0.08365695892147376]
+[   72.8 s] OOF eval abl_no_persistence: timed F1 0.373, M1 delta 0.092 [0.04777702333134671, 0.13354335449018756], M3 vs fixed 0.004 [-0.06810394771048449, 0.07355142036406574]
+[   72.8 s] GATE: PASS | M1 delta CI low 0.030 (need > 0) | timed F1 diff 0.031 [-0.03582345103098818, 0.09730461387008633] (need > 0)

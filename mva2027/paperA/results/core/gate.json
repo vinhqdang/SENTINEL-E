@@ -1,0 +1,31 @@
+{
+ "passed": true,
+ "criteria": {
+  "M1_delta_ci_lower_gt_0": true,
+  "timed_F1_mean_diff_vs_fixed_gt_0": true
+ },
+ "M1_delta": 0.07486140287309884,
+ "M1_delta_ci": [
+  0.029653489801590438,
+  0.12044451939809356
+ ],
+ "timed_F1_core": 0.4,
+ "timed_F1_fixed": 0.3688969258589512,
+ "timed_F1_diff": 0.031103074141048848,
+ "timed_F1_diff_ci": [
+  -0.03582345103098818,
+  0.09730461387008633
+ ],
+ "selected_config": {
+  "arm": "core",
+  "mode": "delta",
+  "within_negatives": true,
+  "scorer": "mlp",
+  "L2": 0.01,
+  "T_ref_s": 2.0,
+  "m": 2,
+  "pool_n": 3,
+  "persist_L": 3
+ },
+ "note": "Gate on out-of-fold predictions of the 400 training videos. Test not scored in this step."
+}
