@@ -1,0 +1,9 @@
+{
+ "dino_rule_fps": 2904.596857012705,
+ "dino_rule_seconds": 1.556153993999942,
+ "pixel_rule_fps": 21999.78182248117,
+ "pixel_mog2_3models_fps_excl_decode": 120.25799265049118,
+ "dinov2_s_extract_fps_log": 22.2,
+ "siglip_b_extract_fps_log": 7.8,
+ "notes": "rule FPS: frames processed per second by the rule alone on test features, single thread numpy/OpenCV, excluding npz loading and decoding. MOG2 FPS: three MOG2 models applied per sampled frame at 320x180, excluding decoding. Extraction FPS from /home/user/runlogs/mva_feats.log (CPU, excludes decoding)."
+}

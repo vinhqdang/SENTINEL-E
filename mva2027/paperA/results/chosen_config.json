@@ -1,0 +1,102 @@
+{
+ "protocol": {
+  "tolerance_s": 2.0,
+  "contest_window_s": [
+   -5,
+   10
+  ],
+  "folds": 5,
+  "selection": "max mean held-out 5-fold timed F1 on 400 training videos",
+  "n_train": 400,
+  "n_test": 100,
+  "n_boot": 2000
+ },
+ "frozen_configs": {
+  "dino_persist": {
+   "rep": "dino",
+   "cfg_index": 4,
+   "cfg": {
+    "rep": "dino",
+    "tau": 0.05,
+    "alpha": 0.02,
+    "P": 6.0,
+    "L": 12
+   },
+   "a": 2,
+   "cv_f1_mean": 0.37614954265549316,
+   "cv_f1_sd": 0.025395032793883342
+  },
+  "dino_no_persistence": {
+   "rep": "dino",
+   "cfg_index": 35,
+   "cfg": {
+    "rep": "dino",
+    "tau": 0.35,
+    "alpha": 0.1,
+    "P": 0.5,
+    "L": 1
+   },
+   "a": 8,
+   "cv_f1_mean": 0.21211360752645153,
+   "cv_f1_sd": 0.04277289632082722
+  },
+  "pixel_persist": {
+   "rep": "pix",
+   "cfg_index": 4,
+   "cfg": {
+    "rep": "pix",
+    "long": "L1",
+    "mode": "only",
+    "tau": 0.3,
+    "P": 6.0,
+    "L": 12
+   },
+   "a": 20,
+   "cv_f1_mean": 0.35866834986767737,
+   "cv_f1_sd": 0.022272380220388778
+  },
+  "pixel_no_persistence": {
+   "rep": "pix",
+   "cfg_index": 15,
+   "cfg": {
+    "rep": "pix",
+    "long": "L1",
+    "mode": "nS",
+    "tau": 0.6,
+    "P": 0.5,
+    "L": 1
+   },
+   "a": 80,
+   "cv_f1_mean": 0.2605563047673847,
+   "cv_f1_sd": 0.04285404574378855
+  },
+  "cls_persist": {
+   "rep": "cls",
+   "cfg_index": 14,
+   "cfg": {
+    "rep": "cls",
+    "tau": 0.03,
+    "alpha": 0.02,
+    "P": 6.0,
+    "L": 12
+   },
+   "a": 1,
+   "cv_f1_mean": 0.3948138073497532,
+   "cv_f1_sd": 0.03654677748479704
+  },
+  "cls_no_persistence": {
+   "rep": "cls",
+   "cfg_index": 20,
+   "cfg": {
+    "rep": "cls",
+    "tau": 0.08,
+    "alpha": 0.02,
+    "P": 0.5,
+    "L": 1
+   },
+   "a": 1,
+   "cv_f1_mean": 0.234373380803745,
+   "cv_f1_sd": 0.03948964178123953
+  }
+ }
+}

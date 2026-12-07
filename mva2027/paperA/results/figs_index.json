@@ -1,0 +1,38 @@
+[
+ {
+  "name": "pos_static_day",
+  "file": "/home/user/SENTINEL-E/mva2027/paperA/results/figs/pos_static_day.png",
+  "video": "vid0476",
+  "label": true,
+  "onset": 31.0,
+  "max_area_dino": 197,
+  "t_star_s": 90.0
+ },
+ {
+  "name": "pos_dynamic_day",
+  "file": "/home/user/SENTINEL-E/mva2027/paperA/results/figs/pos_dynamic_day.png",
+  "video": "vid0199",
+  "label": true,
+  "onset": 4.0,
+  "max_area_dino": 255,
+  "t_star_s": 11.0
+ },
+ {
+  "name": "pos_static_night",
+  "file": "/home/user/SENTINEL-E/mva2027/paperA/results/figs/pos_static_night.png",
+  "video": "vid0115",
+  "label": true,
+  "onset": 15.0,
+  "max_area_dino": 175,
+  "t_star_s": 28.76
+ },
+ {
+  "name": "neg_highest_score",
+  "file": "/home/user/SENTINEL-E/mva2027/paperA/results/figs/neg_highest_score.png",
+  "video": "vid0224",
+  "label": false,
+  "onset": null,
+  "max_area_dino": 256,
+  "t_star_s": 6.0
+ }
+]

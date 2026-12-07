@@ -116,7 +116,7 @@ def main():
             a.axis("off")
         fig.tight_layout()
         path = os.path.join(FIGS, f"{name}.png")
-        fig.savefig(path, dpi=110)
+        fig.savefig(path, dpi=75)
         plt.close(fig)
         info.append(dict(name=name, file=path, video=v, label=r["label"], onset=r["onset"],
                          max_area_dino=r["max_area"], t_star_s=float(idx[t_star] / 25.0)))
