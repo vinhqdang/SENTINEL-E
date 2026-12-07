@@ -1,0 +1,102 @@
+\documentclass{mva_style}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+\begin{document}
+\title{Training-Free Persistent Change Detection for Illegal Dumping:\\
+Event-Sensitive Evaluation on Mivia-IWDD-500}
+\author{Anonymous submission}
+
+\maketitle
+
+\section*{\centering Abstract}
+\textit{
+Illegal waste dumping detection on Mivia-IWDD-500 is usually scored by video-level AUC. In our measurements a logistic probe on the first frame of each video reaches 0.94 AUC on the test videos, so video AUC mostly reflects site-level appearance. We therefore evaluate with event-sensitive measures: within-video onset AUC, a baseline-referenced score, a scene-disjoint subset, and timed F1 with a two-second tolerance. We propose a training-free detector that applies one persistence rule to MOG2 pixel foregrounds, DINOv2 patch tokens and the CLS token. A cell is flagged when its novelty stays above a threshold for at least P seconds, and the largest persistent region gives the score, the alarm time and a localisation map. Thresholds are chosen on the training videos by cross-validation and then frozen. Persistence raises onset AUC by 0.07 to 0.25 and timed F1 by 0.11 to 0.14 over the same rule without persistence, for all three representations. The video AUC of the rule (0.42 to 0.47) is below that of supervised probes (0.62 to 0.94), but its timed F1 (0.34 to 0.38) is close to a supervised de-biased probe (0.43). The method needs no labels and gives interpretable maps, but it does not rank videos well.
+}
+
+\section{Introduction}
+Illegal waste dumping is a costly problem for municipalities, and fixed surveillance cameras are an obvious sensor for it. Mivia-IWDD-500 provides 500 labelled videos with onset times and a benchmark protocol~\cite{greco2026benchmarking}. The 2026 contest on this dataset~\cite{bouwmans2026iwdd} drew entries that mostly train classifiers or temporal networks on the labelled videos~\cite{almorsy2026x3d,kim2026kfold,scarrica2026garberus,delussu2026lightweight,kairanbay2026vlm}. Two entries explicitly model persistent scene change~\cite{zbuce2026hybrid,bhat2026onset}.
+
+Our first measurement motivates a change of metric. A class-balanced logistic probe on the frame-0 DINOv2-S embedding, trained on the 400 training videos, reaches 0.94 video AUC on the test videos and 0.90 in 5-fold cross-validation on the training videos. A single frame therefore carries most of the video-level signal, and video AUC mostly measures site-level appearance. We do not claim that this is the only cue. The consequence is that video AUC cannot show whether a method finds the dumping event itself.
+
+We study a training-free persistence rule with three contributions. (i) One rule is applied unchanged to pixels, DINOv2 patch tokens and the CLS token, so differences between the three can be attributed to the representation, and the persistence ablation isolates the effect of persistence. (ii) We evaluate with event-sensitive metrics: within-video onset AUC, a baseline-referenced score, a scene-disjoint subset, and timed F1 with the contest window. (iii) We compare the rule with three supervised probes under the same metrics. The rule does not rank videos well, but it gives timed and localised alarms without labels.
+
+\section{Related Work}
+\textbf{Background subtraction and abandoned objects.} Dual-foreground methods keep a short-term and a long-term background model and treat regions that remain foreground in the long-term model as candidate abandoned objects~\cite{porikli2008dual}. Luna et al.\ survey this area~\cite{luna2018abandoned}. Tian et al.\ combine background subtraction, tracking and person detection to separate abandoned from removed objects~\cite{tian2011robust}, and Lin et al.\ verify candidates by back-tracing the people who left them~\cite{lin2015abandoned}. Our pixel variant uses MOG2 models~\cite{zivkovic2004} and optionally removes pixels that are foreground in a short-rate model, which is close in spirit to dual foregrounds. Unlike these methods, the same persistence rule is also applied to learned features.
+
+\textbf{Illegal dumping systems.} Earlier vision systems detect dumping actions with trained models~\cite{yun2019garbage,bae2020antilitter}, smart-city deployments~\cite{dabholkar2017smart}, or embedded pipelines~\cite{yu2024consecutive}. Among the contest entries, Zbuce et al.\ combine dual-timescale MOG2 with persistence and stationarity rules and a tracker~\cite{zbuce2026hybrid}, and Bhat and Lin model onset with a frozen video transformer~\cite{bhat2026onset}.
+
+\textbf{Foundation-feature change detection.} Zero-shot change detection builds on foundation models~\cite{zheng2024anychange,cho2025zeroscd,kannan2024zeroscd}. Li et al.\ use DINO feature residuals to find ephemeral objects across repeated traversals~\cite{li2024memorize}. Our rule adds a temporal persistence requirement and does not use reference traversals. We use DINOv2~\cite{oquab2024dinov2} and, for the supervised references, SigLIP~\cite{zhai2023siglip}.
+
+\textbf{Vision-language video anomaly detection.} LAVAD uses language models for training-free detection~\cite{zanella2024lavad}, VadCLIP adapts CLIP for weakly supervised detection~\cite{wu2024vadclip}, CLIP latent-space recognition is studied in~\cite{zanella2023anomalyclip}, and Holmes-VAD adds explanations from a multi-modal language model~\cite{zhang2024holmes}. These methods rely on text prompts and anomaly definitions. Our rule uses no text.
+
+\section{Method}
+\textbf{Persistence rule.} Frames are sampled at 2 fps. For each cell $c$ (a patch, a pixel block, or the single CLS cell) and sample $t$, a novelty $n(t,c)$ is computed as described below. The cell is novel when $n(t,c)>\tau$. Its run length is the number of consecutive novel samples ending at $t$, and it is persistent when the run reaches $L=2P$ samples, where $P$ is the persistence time in seconds. The area $A(t)$ is the size of the largest 4-connected set of persistent cells. The video score is $\max_t A(t)$, and the alarm is the first $t$ with $A(t)\ge a$. A transient that lasts less than $P$ never becomes persistent, so it is removed without a separate detector. The persistent map at the alarm time is the localisation output.
+
+\textbf{Representations.} For DINOv2-S~\cite{oquab2024dinov2}, the $16\times16$ patch tokens are compared with a per-patch reference. The novelty is one minus the cosine similarity to the reference, which is an exponential moving average updated only where the cell is not novel, so a new object is not absorbed into the reference. The CLS variant applies the same rule to one global token; its score is the window minimum of novelty over the last $L$ samples. For pixels, three MOG2 models~\cite{zivkovic2004} with learning rates 0.002 and 0.010 (long) and 0.100 (short) per sample run on $320\times180$ frames. The novelty is the foreground fraction of $5\times5$-pixel blocks on a $36\times64$ grid. The chosen pixel variant uses the long model alone. Its no-persistence ablation uses long foreground and not short foreground.
+
+\textbf{Selection.} The grids are: DINOv2 $\tau\in\{0.05,0.10,0.20,0.35\}$, $\alpha\in\{0.02,0.10\}$, $P\in\{0.5,1,2,4,6\}$ s, $a\in\{2,4,8,16\}$ patches; pixels long model $\in\{0.002,0.010\}$, mode $\in\{\text{long},\text{long and not short}\}$, $\tau\in\{0.3,0.6\}$, the same $P$, and $a\in\{20,40,80,160\}$ blocks; CLS $\tau\in\{0.01,0.03,0.08,0.15\}$, $\alpha$ and $P$. The no-persistence ablation is the same grid restricted to $P=0.5$ s, which is one sample. A configuration is chosen by mean timed F1 in 5-fold stratified cross-validation on the 400 training videos and then frozen. The rule has no fitted weights. Each frozen configuration is scored once on the 100 test videos.
+
+\section{Evaluation Protocol}
+Timed F1 counts a positive video as a true positive if its first alarm is at or after the onset minus 2 s. An earlier alarm is a false positive and a miss. A negative video with any alarm is a false positive. The contest window $[g-5,g+10]$ is reported as contest F1. Within-video onset AUC is computed on the 38 test positives with onset $\ge$ 4 s: frames with $t\ge$ onset are positives and frames with $t<$ onset $-2$ s are negatives, scored by the per-frame series. The baseline-referenced score is $\max_t s(t)$ minus the mean of $s(t)$ over $t<2$ s. The scene-disjoint subset contains the test videos whose scene descriptor (temporal median of the DINOv2-S CLS token) has cosine similarity at most 0.9 to every training scene. It has 69 videos, 40 positive and 29 negative. Intervals are video-level bootstrap intervals with 2000 resamples.
+
+For supervised references we use three probes from our audit of the same dataset, trained with $k=200$ positive and 200 negative training videos (all 400 training videos, mean of 10 draws) and scored with the same metrics: a linear probe on SigLIP-B/16 frame embeddings with causal pooling, a logistic probe on the first frame of DINOv2-S, and a de-biased probe on SigLIP-B/16 features minus their first-two-second mean. Their timed F1 uses a threshold chosen on the training videos.
+
+\section{Results}
+\begin{table*}[t]
+\caption{Event-sensitive test results (100 videos; scene-disjoint subset 69 videos). Persistence rows use the frozen configurations. Brackets give 95\% video bootstrap intervals; the complete set is in \texttt{event\_metrics.json}. Supervised rows are audit results at $k=200$ per class (10 draws, mean). The audit gives an interval only for onset AUC (quoted in the text) and reports no contest F1.}
+\label{tab:main}
+\begin{center}
+\small
+\begin{tabular}{l | c c | c c | c | c c}
+\hline
+\hline
+Method & Video AUC & Onset AUC & Timed F1 & Contest F1 & Disj.\ AUC & Disj.\ timed F1 & Base-ref.\ AUC \\
+\hline
+DINOv2 persistence & 0.42 [0.31, 0.54] & 0.90 & 0.35 [0.25, 0.46] & 0.46 & 0.36 & 0.46 & 0.42 \\
+Pixel persistence & 0.42 [0.31, 0.54] & 0.86 & 0.38 [0.27, 0.49] & 0.48 & 0.35 & 0.45 & 0.42 \\
+CLS persistence & 0.47 [0.35, 0.58] & 0.89 & 0.34 [0.22, 0.46] & 0.38 & 0.44 & 0.36 & 0.47 \\
+\hline
+DINOv2, no persistence & 0.35 [0.25, 0.47] & 0.67 & 0.22 [0.12, 0.31] & 0.39 & 0.32 & 0.24 & 0.34 \\
+Pixel, no persistence & 0.44 [0.32, 0.55] & 0.79 & 0.26 [0.16, 0.37] & 0.39 & 0.35 & 0.32 & 0.43 \\
+CLS, no persistence & 0.47 [0.36, 0.59] & 0.64 & 0.23 [0.13, 0.34] & 0.34 & 0.47 & 0.21 & 0.47 \\
+\hline
+LP-SigLIP, $k{=}200$ (supervised) & 0.94 & 0.62 & 0.20 & n/a & 0.92 & 0.23 & 0.50 \\
+First-frame DINOv2, $k{=}200$ (supervised) & 0.89 & 0.54 & 0.12 & n/a & 0.86 & 0.14 & 0.51 \\
+Delta SigLIP, $k{=}200$ (supervised) & 0.62 & 0.80 & 0.43 & n/a & 0.61 & 0.39 & 0.67 \\
+\hline
+\hline
+\end{tabular}
+\end{center}
+\end{table*}
+
+\textbf{Persistence ablation.} Within each representation, persistence is the only difference between the persistent row and the no-persistence row. It raises timed F1 by 0.14 (DINOv2), 0.12 (pixels) and 0.11 (CLS), and onset AUC by 0.24, 0.07 and 0.25. The video AUC changes by $+0.07$, $-0.02$ and $0.00$, so the gain is in timing and in ranking within an event, not in video ranking. The pattern holds for all three representations, which supports attributing the gain to persistence rather than to the representation.
+
+\textbf{Comparison with supervised probes.} The video AUC of the rule (0.42 to 0.47) is below 0.5, and its intervals include 0.5. The supervised linear probe reaches 0.94, so the rule should not be read as a video classifier. The event metrics tell a different story. The onset AUC of the persistent rules (0.86 to 0.90) is above all supervised references (0.54 to 0.80). Their intervals are 0.51 to 0.71 for the linear probe, 0.45 to 0.63 for the first-frame probe, and 0.70 to 0.88 for the de-biased probe. The best persistent rule (pixels) reaches timed F1 0.38 [0.27, 0.49], above the linear probe (0.20) and the first-frame probe (0.12). The de-biased probe has the highest timed F1 on the full test set (0.43), and we report this without qualification. On the scene-disjoint subset the persistent rules reach timed F1 0.36 to 0.46, against 0.14 to 0.39 for the supervised rows. These subset intervals are wide because the subset has 69 videos.
+
+\textbf{Scene-disjoint control.} The scene-disjoint subset does not remove the supervised signal. The linear probe reaches 0.92 and the first-frame probe 0.86 video AUC there, and the persistent rules reach 0.35 to 0.44. Scene disjointness is therefore a weak control for site-level cues, and we report it as a secondary check only.
+
+\textbf{Baseline reference.} For the persistent rules the baseline-referenced AUC equals the video AUC. The persistence window (6 s at the frozen setting) is longer than the 2 s baseline, and the first sample is never novel, so the score is zero over the baseline window. The baseline reference changes the no-persistence rows and the supervised probes.
+
+\textbf{Qualitative maps.} Figure~\ref{fig:qual} shows two cases. In the top row, a static dumping positive (onset 31 s) at 90 s, the time of maximum DINOv2 persistent area, covers the bags at the wall. The road and wall are also marked, so the map is coarse. The bottom row is the highest-scoring negative (6 s), where all 256 patches are persistent. The benchmark has no bounding boxes, so these maps are qualitative only.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{results/figs/fig_qualitative.png}
+\caption{Top: positive vid0476 at 90 s (onset 31 s). Bottom: negative vid0224 at 6 s, the highest-scoring negative. Each row shows the frame, the DINOv2 persistent patches (red) and the pixel persistent blocks (red).}
+\label{fig:qual}
+\end{figure}
+
+\section{Discussion and Limitations}
+The test split has 100 videos, so the intervals are wide. The three persistence rules are not separated, since their timed F1 intervals overlap, and the picture for the scene-disjoint subset rests on 69 videos. The cross-validation optimum lies at the edge of the persistence grid for all three rules (the largest persistence time, 6 s), so a wider grid could change the results. Before the final run, a debug run printed test numbers for the DINOv2 and CLS configurations. The grid was not changed afterwards, and all reported numbers come from the final run of the same code. Our numbers are not directly comparable with the contest ranking, whose test set is private.
+
+The rule is cheap. Excluding decoding and feature extraction, it processes about 2,900 DINOv2 frames per second and about 22,000 pixel frames per second on one CPU thread. The DINOv2-S forward pass, at about 22 frames per second, is the bottleneck of the DINOv2 pipeline.
+
+\section{Conclusion}
+A single persistence rule, applied to pixels, DINOv2 patch tokens and the CLS token, gives timed and localised alarms without labels. Persistence is the component that raises onset AUC and timed F1 across representations. The rule does not separate videos well, and it does not beat the best supervised probe on timed F1. Event-sensitive evaluation makes these differences visible, and video AUC on this dataset does not.
+
+\balance
+\bibliographystyle{unsrt}
+\bibliography{paperA}
+
+\end{document}

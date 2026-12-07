@@ -1,0 +1,188 @@
+\begin{thebibliography}{10}
+
+\bibitem{greco2026benchmarking}
+Antonio Greco, Andrea~Vincenzo Ricciardi, Carlo Sansone, and Bruno Vento.
+\newblock Benchmarking illegal waste dumping detection: A public video dataset
+  and a reference baseline.
+\newblock {\em Image and Vision Computing}, 174:106125, 2026.
+
+\bibitem{bouwmans2026iwdd}
+Thierry Bouwmans, Antonio Greco, S{\'e}bastien Pi{\'e}rard, Andrea~Vincenzo
+  Ricciardi, Carlo Sansone, Marc Van~Droogenbroeck, and Bruno Vento.
+\newblock Illegal waste dumping detection.
+\newblock In {\em Proc. IEEE/CVF Winter Conf. Applications of Computer Vision
+  Workshops (WACVW)}, pages 539--548, 2026.
+
+\bibitem{almorsy2026x3d}
+Sajed Almorsy and Marwan Torki.
+\newblock {X3D}-based illegal waste dumping detection with temporal
+  localization.
+\newblock In {\em Proc. IEEE/CVF Winter Conf. Applications of Computer Vision
+  Workshops (WACVW)}, pages 603--612, 2026.
+
+\bibitem{kim2026kfold}
+SeongRok Kim, Donghun Ryu, Donghwan Hwang, Sungwoo Byeon, Minhyeok Lee, and
+  Wonsuk Kim.
+\newblock K-fold ensemble of hiera and {VideoMAE} for illegal waste dumping
+  detection.
+\newblock In {\em Proc. IEEE/CVF Winter Conf. Applications of Computer Vision
+  Workshops (WACVW)}, 2026.
+
+\bibitem{scarrica2026garberus}
+Vincenzo Scarrica, Alessio~Pierluigi Placitelli, and Antonino Staiano.
+\newblock {GARBERUS}: Three-headed video classifier to guard against illegal
+  waste dumps.
+\newblock In {\em Proc. IEEE/CVF Winter Conf. Applications of Computer Vision
+  Workshops (WACVW)}, 2026.
+
+\bibitem{delussu2026lightweight}
+Rita Delussu and Lorenzo Putzu.
+\newblock A lightweight temporal detection framework for illegal waste dumping
+  in real surveillance footage.
+\newblock In {\em Proc. IEEE/CVF Winter Conf. Applications of Computer Vision
+  Workshops (WACVW)}, 2026.
+
+\bibitem{kairanbay2026vlm}
+Magzhan Kairanbay.
+\newblock Vision-language temporal analysis for illegal waste dumping detection
+  in surveillance videos.
+\newblock In {\em Proc. IEEE/CVF Winter Conf. Applications of Computer Vision
+  Workshops (WACVW)}, pages 559--567, 2026.
+
+\bibitem{zbuce2026hybrid}
+Andrei-Daniel Zbuce, Lukas Laza, Andrei Ticarat, Elisa Moisi, and Daniela
+  Popescu.
+\newblock Hybrid temporal-spatial novelty detection for illegal waste dumping
+  in surveillance video.
+\newblock In {\em Proc. IEEE/CVF Winter Conf. Applications of Computer Vision
+  Workshops (WACVW)}, 2026.
+
+\bibitem{bhat2026onset}
+Mudasir Bhat and Daw-Tung Lin.
+\newblock Boundary-sensitive start-time estimation with onset-centric temporal
+  detection for illegal waste dumping in surveillance video.
+\newblock In {\em Proc. IEEE/CVF Winter Conf. Applications of Computer Vision
+  Workshops (WACVW)}, pages 637--644, 2026.
+
+\bibitem{porikli2008dual}
+Fatih Porikli, Yuri Ivanov, and Tetsuji Haga.
+\newblock Robust abandoned object detection using dual foregrounds.
+\newblock {\em EURASIP J. Advances in Signal Processing}, 2008:197875, 2008.
+
+\bibitem{luna2018abandoned}
+Elena Luna, Juan~C. San~Miguel, Diego Ortego, and Jos{\'e}~M. Mart{\'\i}nez.
+\newblock Abandoned object detection in video-surveillance: Survey and
+  comparison.
+\newblock {\em Sensors}, 18(12):4290, 2018.
+
+\bibitem{tian2011robust}
+Ying-li Tian, Rog{\'e}rio~Schmidt Feris, Haowei Liu, Arun Hampapur, and
+  Ming-Ting Sun.
+\newblock Robust detection of abandoned and removed objects in complex
+  surveillance videos.
+\newblock {\em IEEE Trans. Systems, Man, and Cybernetics, Part C},
+  41(5):565--576, 2011.
+
+\bibitem{lin2015abandoned}
+Kevin Lin, Shen-Chi Chen, Chu-Song Chen, Daw-Tung Lin, and Yi-Ping Hung.
+\newblock Abandoned object detection via temporal consistency modeling and
+  back-tracing verification for visual surveillance.
+\newblock {\em IEEE Trans. Information Forensics and Security},
+  10(7):1359--1370, 2015.
+
+\bibitem{zivkovic2004}
+Zoran Zivkovic.
+\newblock Improved adaptive {G}aussian mixture model for background
+  subtraction.
+\newblock In {\em Proc. 17th Int. Conf. Pattern Recognition (ICPR)}, volume~2,
+  pages 28--31, 2004.
+
+\bibitem{yun2019garbage}
+Kimin Yun, Yongjin Kwon, Sungchan Oh, Jinyoung Moon, and Jongyoul Park.
+\newblock Vision-based garbage dumping action detection for real-world
+  surveillance platform.
+\newblock {\em ETRI Journal}, 41(4):494--505, 2019.
+
+\bibitem{bae2020antilitter}
+Kyungjun Bae, Kimin Yun, Hanul Kim, Youngwan Lee, and Jongyoul Park.
+\newblock Anti-litter surveillance based on person understanding via multi-task
+  learning.
+\newblock In {\em Proc. British Machine Vision Conference (BMVC)}, 2020.
+
+\bibitem{dabholkar2017smart}
+Akshay Dabholkar, Hyeran Jeon, Swetha Ravi, Bhushan Muthiyan, Shilpa
+  Srinivasan, and Jerry Gao.
+\newblock Smart illegal dumping detection.
+\newblock In {\em Proc. IEEE Int. Conf. Big Data Computing Service and
+  Applications (BigDataService)}, 2017.
+
+\bibitem{yu2024consecutive}
+Dasong Yu, Jungeun Yoon, and Youngjae Lee.
+\newblock Detection and register of illegal garbage dumping action using the
+  consecutive processing and embedded-{NAS}.
+\newblock In {\em IEEE Int. Conf. Advanced Video and Signal Based Surveillance
+  (AVSS)}, pages 1--8, 2024.
+
+\bibitem{zheng2024anychange}
+Zhuo Zheng, Yanfei Zhong, Liangpei Zhang, and Stefano Ermon.
+\newblock Segment any change.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)},
+  2024.
+
+\bibitem{cho2025zeroscd}
+Kyusik Cho, Dong~Yeop Kim, and Euntai Kim.
+\newblock Zero-shot scene change detection.
+\newblock In {\em Proc. AAAI Conf. Artificial Intelligence}, 2025.
+
+\bibitem{kannan2024zeroscd}
+Shyam~Sundar Kannan and Byung-Cheol Min.
+\newblock {ZeroSCD}: Zero-shot street scene change detection.
+\newblock {\em arXiv preprint arXiv:2409.15255}, 2024.
+
+\bibitem{li2024memorize}
+Yiming Li, Zehong Wang, Yue Wang, Zhiding Yu, Zan Gojcic, Marco Pavone, Chen
+  Feng, and Jose~M. Alvarez.
+\newblock Memorize what matters: Emergent scene decomposition from
+  multitraverse.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)},
+  2024.
+
+\bibitem{oquab2024dinov2}
+Maxime Oquab, Timoth{\'e}e Darcet, et~al.
+\newblock {DINOv2}: Learning robust visual features without supervision.
+\newblock {\em Transactions on Machine Learning Research}, 2024.
+
+\bibitem{zhai2023siglip}
+Xiaohua Zhai, Basil Mustafa, Alexander Kolesnikov, and Lucas Beyer.
+\newblock Sigmoid loss for language image pre-training.
+\newblock In {\em Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)}, 2023.
+
+\bibitem{zanella2024lavad}
+Luca Zanella, Willi Menapace, Massimiliano Mancini, Yiming Wang, and Elisa
+  Ricci.
+\newblock Harnessing large language models for training-free video anomaly
+  detection.
+\newblock In {\em Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition
+  (CVPR)}, 2024.
+
+\bibitem{wu2024vadclip}
+Peng Wu, Xuerong Zhou, Guansong Pang, Lingru Zhou, Qingsen Yan, Peng Wang, and
+  Yanning Zhang.
+\newblock {VadCLIP}: Adapting vision-language models for weakly supervised
+  video anomaly detection.
+\newblock In {\em Proc. AAAI Conf. Artificial Intelligence}, volume~38, 2024.
+
+\bibitem{zanella2023anomalyclip}
+Luca Zanella, Benedetta Liberatori, Willi Menapace, Fabio Poiesi, Yiming Wang,
+  and Elisa Ricci.
+\newblock Delving into {CLIP} latent space for video anomaly recognition.
+\newblock {\em arXiv preprint arXiv:2310.02835}, 2023.
+
+\bibitem{zhang2024holmes}
+Huaxin Zhang, Xiaohao Xu, Xiang Wang, Jialong Zuo, Chuchu Han, Xiaonan Huang,
+  Changxin Gao, Yuehuan Wang, and Nong Sang.
+\newblock {Holmes-VAD}: Towards unbiased and explainable video anomaly
+  detection via multi-modal {LLM}.
+\newblock {\em arXiv preprint arXiv:2406.12235}, 2024.
+
+\end{thebibliography}

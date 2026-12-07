@@ -1,17 +1,5 @@
 \begin{thebibliography}{10}
 
-\bibitem{radford2021clip}
-A.~Radford, J.W. Kim, C.~Hallacy, A.~Ramesh, G.~Goh, S.~Agarwal, G.~Sastry,
-  A.~Askell, P.~Mishkin, J.~Clark, G.~Krueger, and I.~Sutskever, ``Learning
-  transferable visual models from natural language supervision,'' Proc. 38th
-  International Conference on Machine Learning (ICML), PMLR, vol.139,
-  pp.8748--8763, 2021.
-
-\bibitem{zhai2023siglip}
-X.~Zhai, B.~Mustafa, A.~Kolesnikov, and L.~Beyer, ``Sigmoid loss for language
-  image pre-training,'' Proc. IEEE/CVF International Conference on Computer
-  Vision (ICCV), 2023.
-
 \bibitem{greco2026benchmarking}
 A.~Greco, A.V. Ricciardi, C.~Sansone, and B.~Vento, ``Benchmarking illegal
   waste dumping detection: A public video dataset and a reference baseline,''
@@ -22,6 +10,16 @@ T.~Bouwmans, A.~Greco, S.~Pi{\'e}rard, A.V. Ricciardi, C.~Sansone,
   M.~Van~Droogenbroeck, and B.~Vento, ``Illegal waste dumping detection,''
   Proc. IEEE/CVF Winter Conference on Applications of Computer Vision Workshops
   (WACVW), pp.539--548, 2026.
+
+\bibitem{geirhos2020shortcut}
+R.~Geirhos, J.H. Jacobsen, C.~Michaelis, R.~Zemel, W.~Brendel, M.~Bethge, and
+  F.A. Wichmann, ``Shortcut learning in deep neural networks,'' Nature Machine
+  Intelligence, vol.2, no.11, pp.665--673, 2020.
+
+\bibitem{torralba2011unbiased}
+A.~Torralba and A.A. Efros, ``Unbiased look at dataset bias,'' Proc. IEEE
+  Conference on Computer Vision and Pattern Recognition (CVPR), pp.1521--1528,
+  2011.
 
 \bibitem{dabholkar2017smart}
 A.~Dabholkar, H.~Jeon, S.~Ravi, B.~Muthiyan, S.~Srinivasan, and J.~Gao, ``Smart
@@ -76,10 +74,17 @@ A.D. Zbuce, L.~Laza, A.~Ticarat, E.~Moisi, and D.~Popescu, ``Hybrid
   video,'' Proc. IEEE/CVF Winter Conference on Applications of Computer Vision
   Workshops (WACVW), 2026.
 
-\bibitem{delussu2026lightweight}
-R.~Delussu and L.~Putzu, ``A lightweight temporal detection framework for
-  illegal waste dumping in real surveillance footage,'' Proc. IEEE/CVF Winter
-  Conference on Applications of Computer Vision Workshops (WACVW), 2026.
+\bibitem{radford2021clip}
+A.~Radford, J.W. Kim, C.~Hallacy, A.~Ramesh, G.~Goh, S.~Agarwal, G.~Sastry,
+  A.~Askell, P.~Mishkin, J.~Clark, G.~Krueger, and I.~Sutskever, ``Learning
+  transferable visual models from natural language supervision,'' Proc. 38th
+  International Conference on Machine Learning (ICML), PMLR, vol.139,
+  pp.8748--8763, 2021.
+
+\bibitem{zhai2023siglip}
+X.~Zhai, B.~Mustafa, A.~Kolesnikov, and L.~Beyer, ``Sigmoid loss for language
+  image pre-training,'' Proc. IEEE/CVF International Conference on Computer
+  Vision (ICCV), 2023.
 
 \bibitem{wu2024vadclip}
 P.~Wu, X.~Zhou, G.~Pang, L.~Zhou, Q.~Yan, P.~Wang, and Y.~Zhang, ``{VadCLIP}:
@@ -130,20 +135,5 @@ M.~Oquab, T.~Darcet, T.~Moutakanni, H.V. Vo, M.~Szafraniec, V.~Khalidov,
   G.~Synnaeve, H.~Xu, H.~Jegou, J.~Mairal, P.~Labatut, A.~Joulin, and
   P.~Bojanowski, ``{DINOv2}: Learning robust visual features without
   supervision,'' Transactions on Machine Learning Research, 2024.
-
-\bibitem{tran2018r2plus1d}
-D.~Tran, H.~Wang, L.~Torresani, J.~Ray, Y.~LeCun, and M.~Paluri, ``A closer
-  look at spatiotemporal convolutions for action recognition,'' Proc. IEEE/CVF
-  Conference on Computer Vision and Pattern Recognition (CVPR), pp.6450--6459,
-  2018.
-
-\bibitem{kay2017kinetics}
-W.~Kay, J.~Carreira, K.~Simonyan, B.~Zhang, C.~Hillier, S.~Vijayanarasimhan,
-  F.~Viola, T.~Green, T.~Back, P.~Natsev, M.~Suleyman, and A.~Zisserman, ``The
-  kinetics human action video dataset,'' arXiv preprint arXiv:1705.06950, 2017.
-
-\bibitem{efron1993bootstrap}
-B.~Efron and R.J. Tibshirani, An Introduction to the Bootstrap, Chapman and
-  Hall/CRC, 1993.
 
 \end{thebibliography}
