@@ -1,0 +1,45 @@
+\begin{thebibliography}{1}
+
+\bibitem{geirhos2020shortcut}
+Robert Geirhos, J{\"o}rn-Henrik Jacobsen, Claudio Michaelis, Richard Zemel,
+  Wieland Brendel, Matthias Bethge, and Felix~A. Wichmann.
+\newblock Shortcut learning in deep neural networks.
+\newblock {\em Nature Machine Intelligence}, 2(11):665--673, 2020.
+
+\bibitem{torralba2011unbiased}
+Antonio Torralba and Alexei~A. Efros.
+\newblock Unbiased look at dataset bias.
+\newblock In {\em Proc. IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, pages 1521--1528, 2011.
+
+\bibitem{bouwmans2026iwdd}
+Thierry Bouwmans, Antonio Greco, S{\'e}bastien Pi{\'e}rard, Andrea~Vincenzo
+  Ricciardi, Carlo Sansone, Marc Van~Droogenbroeck, and Bruno Vento.
+\newblock Illegal waste dumping detection.
+\newblock In {\em Proc. IEEE/CVF Winter Conference on Applications of Computer
+  Vision Workshops (WACVW)}, pages 539--548, 2026.
+
+\bibitem{zhai2023siglip}
+Xiaohua Zhai, Basil Mustafa, Alexander Kolesnikov, and Lucas Beyer.
+\newblock Sigmoid loss for language image pre-training.
+\newblock In {\em Proc. IEEE/CVF International Conference on Computer Vision
+  (ICCV)}, 2023.
+
+\bibitem{oquab2024dinov2}
+Maxime Oquab, Timoth{\'e}e Darcet, Th{\'e}o Moutakanni, Huy~V. Vo, Marc
+  Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa,
+  Alaaeldin El-Nouby, Mahmoud Assran, Nicolas Ballas, Wojciech Galuba, Russell
+  Howes, Po-Yao Huang, Shang-Wen Li, Ishan Misra, Michael Rabbat, Vasu Sharma,
+  Gabriel Synnaeve, Hu~Xu, Herve Jegou, Julien Mairal, Patrick Labatut, Armand
+  Joulin, and Piotr Bojanowski.
+\newblock {DINOv2}: Learning robust visual features without supervision.
+\newblock {\em Transactions on Machine Learning Research}, 2024.
+
+\bibitem{silvarodriguez2024clap}
+Julio Silva-Rodr{\'\i}guez, Sina Hajimiri, Ismail Ben~Ayed, and Jose Dolz.
+\newblock A closer look at the few-shot adaptation of large vision-language
+  models.
+\newblock In {\em Proc. IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, pages 23681--23690, 2024.
+
+\end{thebibliography}
