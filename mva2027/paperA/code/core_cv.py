@@ -73,19 +73,6 @@ def main():
     n_cfg = sum(len(v) for v in specs.values())
     log(f"fit specs {len(specs)}; config evaluations {n_cfg}")
 
-    # per arm/config accumulators
-    acc = OrderedDict()
-    for spec, uses in specs.items():
-        for (arm, n, L) in uses:
-            key = (arm, spec, n, L)
-            acc[key] = dict(cfg=cfg_dict(spec, arm, n, L), alarm=np.full(N, np.nan), S=[None] * N,
-                            vs=np.full(N, np.nan), thr=[], train_f1=[], ho_f1=[])
-    if acc is None:
-        pass
-    fixed_alarm = np.full(N, np.nan) if fixed_alarm is None else fixed_alarm
-    fixed_info = [] if fixed_info is None else fixed_info
-    fixed_ho_f1 = [] if fixed_ho_f1 is None else fixed_ho_f1
-
     state_path = "/home/user/mva_cache/paperA/core/cv_state.pkl"
     if "--resume-summary" in sys.argv:
         import pickle
@@ -94,10 +81,18 @@ def main():
         log("resumed fold-level state from cache")
         folds_loop = []
     else:
-        acc, fixed_alarm, fixed_info, fixed_ho_f1 = None, None, None, None
+        # per arm/config accumulators
+        acc = OrderedDict()
+        for spec, uses in specs.items():
+            for (arm, n, L) in uses:
+                key = (arm, spec, n, L)
+                acc[key] = dict(cfg=cfg_dict(spec, arm, n, L), alarm=np.full(N, np.nan), S=[None] * N,
+                                vs=np.full(N, np.nan), thr=[], train_f1=[], ho_f1=[])
+        fixed_alarm = np.full(N, np.nan)
+        fixed_info = []
+        fixed_ho_f1 = []
         folds_loop = folds
-    if acc is None:
-        pass
+
     for fi, (tr_p, ho_p) in enumerate(folds_loop):
         t_f = time.time()
         tr_g, ho_g = trI[tr_p], trI[ho_p]
@@ -134,9 +129,7 @@ def main():
                 A_["ho_f1"].append(float(NC.f1_stats(al_ho, lab_ho, ons_ho)["f1"]))
         log(f"fold {fi}: done {len(acc)} arm-configs in {time.time() - t_f:.0f} s")
 
-    if not folds_loop:
-        pass
-    else:
+    if folds_loop:
         import pickle
         with open(state_path, "wb") as fh:
             pickle.dump((acc, fixed_alarm, fixed_info, fixed_ho_f1), fh)
